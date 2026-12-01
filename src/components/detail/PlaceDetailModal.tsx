@@ -217,7 +217,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                       ? 'bg-amber-500 border-amber-400/60 text-slate-950'
                       : 'bg-black/45 hover:bg-black/65 border-white/20 text-white'
                   }`}
-                  title={isInPlan ? 'Quitar de tu plan' : 'Agregar a tu plan'}
+                  title={isInPlan ? 'Quitar de tu plan' : (planCount ?? 0) === 0 ? 'Crear plan con este lugar' : 'Agregar a tu plan'}
                 >
                   {isInPlan ? (
                     <>
@@ -227,7 +227,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                   ) : (
                     <>
                       <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
-                      <span>Al plan</span>
+                      <span>{(planCount ?? 0) === 0 ? 'Crear plan' : 'Al plan'}</span>
                     </>
                   )}
                 </button>
