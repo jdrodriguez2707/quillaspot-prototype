@@ -287,7 +287,7 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto overscroll-contain">
       {/* Backdrop Scrim */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -315,7 +315,7 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
         dragConstraints={{ top: 0 }}
         dragElastic={{ top: 0.05, bottom: 0.6 }}
         onDragEnd={handleDragEnd}
-        className="relative z-10 w-full max-w-md sm:max-w-lg bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl max-h-[92dvh] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 will-change-transform transform-gpu"
+        className="relative z-10 w-full max-w-md sm:max-w-lg bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl max-h-[92%] sm:max-h-full flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 will-change-transform transform-gpu"
       >
         {/* Cabecera estilo iOS (zona de arrastre para cerrar) */}
         <div
@@ -377,7 +377,7 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
         </div>
 
         {/* Cuerpo scrolleable */}
-        <div className="p-4 sm:p-5 overflow-y-auto overscroll-contain touch-pan-y space-y-4 flex-1 min-h-0">
+        <div className="p-4 sm:p-5 overflow-y-auto overscroll-contain touch-pan-y space-y-4 flex-auto min-h-0">
           {/* Píldoras de sugerencias rápidas */}
           <div className="space-y-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">
