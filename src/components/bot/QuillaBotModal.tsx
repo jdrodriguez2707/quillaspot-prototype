@@ -323,15 +323,12 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
 
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-slate-900 flex items-center justify-center shadow-sm relative shrink-0 overflow-hidden">
+              <div className="w-10 h-10 rounded-full bg-white border border-black/[0.06] flex items-center justify-center shadow-xs overflow-hidden p-0.5 shrink-0">
                 <img
                   src="/assets/logo-quillaspot.png"
                   alt="QuillaBot"
-                  className="w-7 h-7 object-contain"
+                  className="w-full h-full object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-amber-500 flex items-center justify-center ring-2 ring-white">
-                  <Sparkles className="w-2.5 h-2.5 text-slate-950" />
-                </span>
               </div>
               <div>
                 <h2

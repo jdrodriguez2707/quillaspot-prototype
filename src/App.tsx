@@ -72,7 +72,9 @@ export default function App() {
   const [selectedMood, setSelectedMood] = useState<MoodFilterOption>('Todos los planes');
   const [searchTerm, setSearchTerm] = useState<string>('');
   
-  // Estado para la sección activa de la app (Home, Tu plan, QuillaBot)
+  // Estado para la sección de contenido activa (Home vs Tu plan)
+  const [contentTab, setContentTab] = useState<'home' | 'plan'>('home');
+  // Estado para la pestaña seleccionada en el BottomTabBar (Home, Tu plan, QuillaBot)
   const [activeTab, setActiveTab] = useState<AppTabId>('home');
 
   // Estado para el Fluid Bottom Sheet de Detalle
@@ -287,16 +289,18 @@ export default function App() {
       url.searchParams.delete('place');
       window.history.pushState({}, '', url.toString());
     }
+    setContentTab('plan');
     setActiveTab('plan');
   }, []);
 
   const handleSelectPlaceFromBot = useCallback((place: Place) => {
     setIsQuillaBotOpen(false);
+    setActiveTab(contentTab);
     setSelectedPlace(place);
     const url = new URL(window.location.href);
     url.searchParams.set('place', place.id);
     window.history.pushState({ placeId: place.id }, '', url.toString());
-  }, []);
+  }, [contentTab]);
 
   const handleSelectTagFromDetail = useCallback((tag: string) => {
     setSelectedPlace(null);
@@ -308,6 +312,7 @@ export default function App() {
     setSelectedCategory('Todos');
     setSelectedMood('Todos los planes');
     setSearchTerm(`#${tag}`);
+    setContentTab('home');
     setActiveTab('home');
   }, []);
 
@@ -317,11 +322,12 @@ export default function App() {
   }, []);
 
   const handleTabChange = useCallback((tabId: AppTabId) => {
+    setActiveTab(tabId);
     if (tabId === 'quillabot') {
       setIsQuillaBotOpen(true);
       return;
     }
-    setActiveTab(tabId);
+    setContentTab(tabId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -360,7 +366,7 @@ export default function App() {
       </AnimatePresence>
 
       {/* Contenido según la pestaña activa: Home vs Tu Plan */}
-      {activeTab === 'home' ? (
+      {contentTab === 'home' ? (
         <main
           className={`flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-6 transition-[padding] duration-200 ${
             plan.length > 0 ? 'pb-28' : 'pb-10'
@@ -454,7 +460,10 @@ export default function App() {
           onMovePlace={movePlaceInPlan}
           onRemovePlace={removePlaceFromPlan}
           onClearPlan={clearPlan}
-          onNavigateHome={() => setActiveTab('home')}
+          onNavigateHome={() => {
+            setContentTab('home');
+            setActiveTab('home');
+          }}
         />
       )}
 
@@ -465,6 +474,7 @@ export default function App() {
         onNavigatePlan={() => {
           setIsQuillaBotOpen(false);
           setSelectedPlace(null);
+          setContentTab('plan');
           setActiveTab('plan');
         }}
       />
@@ -492,7 +502,10 @@ export default function App() {
             isPlaceInPlan={isPlaceInPlan}
             onTogglePlan={togglePlaceInPlan}
             onSelectPlace={handleSelectPlaceFromBot}
-            onClose={() => setIsQuillaBotOpen(false)}
+            onClose={() => {
+              setIsQuillaBotOpen(false);
+              setActiveTab(contentTab);
+            }}
           />
         )}
       </AnimatePresence>
