@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, PanInfo } from 'framer-motion';
+import { motion, AnimatePresence, PanInfo } from 'framer-motion';
 import { 
   X, 
   MapPin, 
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Place } from '../../types/place';
 import { iosSpringMomentum } from '../../utils/physics';
+import { PlaceMapModal } from './PlaceMapModal';
 
 interface PlaceDetailModalProps {
   place: Place | null;
@@ -58,6 +59,12 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [isMapOpen, setIsMapOpen] = useState(false);
+
+  useEffect(() => {
+    setIsMapOpen(false);
+    setImageError(false);
+  }, [place?.id]);
 
   // Bloqueo de scroll eficiente en móvil sin provocar reflow ni repintados del DOM
   useEffect(() => {
@@ -76,11 +83,11 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   // Manejo de la tecla Escape para cerrar
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isMapOpen) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [onClose, isMapOpen]);
 
   if (!place) return null;
 
@@ -374,16 +381,15 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           )}
 
           <div className="grid grid-cols-2 gap-3">
-            {/* Botón Secundario: Cómo llegar (Google Maps) */}
-            <a
-              href={place.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            {/* Botón Secundario: Cómo llegar (Mapa integrado en la app) */}
+            <button
+              type="button"
+              onClick={() => setIsMapOpen(true)}
               className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-semibold transition-transform duration-100 ease-out active:scale-95 text-center shadow-2xs cursor-pointer"
             >
               <Navigation className="w-4 h-4 text-slate-700" />
               <span>Cómo llegar</span>
-            </a>
+            </button>
 
             {/* Botón Primario: Contactar (Verde con respuesta instantánea) */}
             <a
@@ -398,6 +404,15 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           </div>
         </div>
       </motion.div>
+
+      <AnimatePresence>
+        {isMapOpen && (
+          <PlaceMapModal
+            place={place}
+            onClose={() => setIsMapOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };
