@@ -45,7 +45,7 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
         ref={scrollContainerRef}
         role="group"
         aria-label="Filtrar por categoría"
-        className="relative flex items-center md:justify-end gap-2 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth"
+        className="relative flex items-center justify-start gap-2 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth"
       >
         {categories.map((cat) => {
           const isSelected = selectedCategory === cat;

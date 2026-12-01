@@ -384,36 +384,32 @@ export default function App() {
 
           {/* Barra de controles: Búsqueda, Categorías y Filtro por Mood */}
           <div className="flex flex-col gap-2.5 bg-white/50 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl border border-black/[0.04] shadow-2xs">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-              {/* Barra de búsqueda interactiva */}
-              <div className="w-full md:max-w-md">
-                <SearchBar
-                  searchTerm={searchTerm}
-                  onSearchChange={setSearchTerm}
-                  onClear={() => setSearchTerm('')}
-                />
-              </div>
-
-              {/* Filtros de Categoría adaptados a desktop/tablet */}
-              <div className="w-full md:w-auto overflow-hidden">
-                <CategoryFilter
-                  categories={CATEGORIES}
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={setSelectedCategory}
-                  categoryCounts={categoryCounts}
-                />
-              </div>
+            {/* Fila 1: Barra de búsqueda */}
+            <div className="w-full">
+              <SearchBar
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                onClear={() => setSearchTerm('')}
+              />
             </div>
 
-            {/* Fila inferior: Filtro por Mood (Ocasión y Ambiente) */}
-            <div className="border-t border-black/[0.05] pt-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div className="w-full overflow-hidden">
-                <MoodFilter
-                  moods={MOODS}
-                  selectedMood={selectedMood}
-                  onSelectMood={setSelectedMood}
-                />
-              </div>
+            {/* Fila 2: Filtros de Categoría (Gastronomía, Ecoturismo, Cultura y Ocio) */}
+            <div className="border-t border-black/[0.05] pt-2.5 w-full">
+              <CategoryFilter
+                categories={CATEGORIES}
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+                categoryCounts={categoryCounts}
+              />
+            </div>
+
+            {/* Fila 3: Filtro por Mood (Ocasión y Ambiente) */}
+            <div className="border-t border-black/[0.05] pt-2.5 w-full">
+              <MoodFilter
+                moods={MOODS}
+                selectedMood={selectedMood}
+                onSelectMood={setSelectedMood}
+              />
             </div>
 
             {/* Activador Fase 3: QuillaBot + Opción para restablecer categoría y mood */}
