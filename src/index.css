@@ -62,13 +62,17 @@
   scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
 }
 
-/* Ocultar completamente el scrollbar cuando el modal de detalle está abierto */
+/* Ocultar completamente el scrollbar y bloquear scroll del fondo cuando un modal está abierto */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  scrollbar-width: none !important;
+}
+html.modal-open::-webkit-scrollbar,
 body.modal-open::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
-}
-body.modal-open {
-  scrollbar-width: none !important;
 }
 
 /* Ocultar scrollbars manteniendo scroll fluido en carruseles */

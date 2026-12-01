@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence, PanInfo } from 'framer-motion';
+import { motion, AnimatePresence, PanInfo, useDragControls } from 'framer-motion';
 import { 
   X, 
   MapPin, 
@@ -60,21 +60,22 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [isMapOpen, setIsMapOpen] = useState(false);
+  const dragControls = useDragControls();
 
   useEffect(() => {
     setIsMapOpen(false);
     setImageError(false);
   }, [place?.id]);
 
-  // Bloqueo de scroll eficiente en móvil sin provocar reflow ni repintados del DOM
+  // Bloqueo de scroll eficiente en móvil y tablet sin provocar reflow ni repintados del DOM
   useEffect(() => {
     if (place) {
-      document.body.style.overflow = 'hidden';
+      document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
     }
     return () => {
       if (!document.querySelector('[role="dialog"]')) {
-        document.body.style.overflow = '';
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
       }
     };
@@ -157,7 +158,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
   const isFreeEntry = place.priceLevel.toLowerCase().includes('libre');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pt-[72px] sm:pt-20 p-0 sm:p-4 md:p-6">
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
       {/* Backdrop Scrim: sin backdrop-blur pesado para 60-120fps puros en Android/iOS */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -179,14 +180,19 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
         exit={{ y: '100%' }}
         transition={iosSpringMomentum}
         drag="y"
+        dragControls={dragControls}
+        dragListener={false}
         dragDirectionLock
         dragConstraints={{ top: 0 }}
         dragElastic={{ top: 0.05, bottom: 0.6 }}
         onDragEnd={handleDragEnd}
-        className="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl bg-white rounded-t-[32px] sm:rounded-3xl max-h-[calc(100dvh-4.5rem)] sm:max-h-[calc(100dvh-6rem)] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/50 touch-pan-y will-change-transform transform-gpu"
+        className="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl bg-white rounded-t-[32px] sm:rounded-3xl max-h-[92dvh] sm:max-h-[calc(100dvh-2.5rem)] [@media(max-height:520px)]:max-h-[calc(100dvh-1rem)] [@media(max-height:520px)]:overflow-y-auto [@media(max-height:520px)]:overscroll-contain flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/50 will-change-transform transform-gpu"
       >
-        {/* Cabecera / Imagen con esquinas redondeadas continuas y grab handle integrado */}
-        <div className="relative aspect-16/10 sm:aspect-16/9 w-full shrink-0 bg-slate-950 rounded-t-[32px] sm:rounded-t-3xl overflow-hidden select-none">
+        {/* Cabecera / Imagen con esquinas redondeadas continuas y grab handle integrado (zona de arrastre para cerrar) */}
+        <div
+          onPointerDown={(e) => dragControls.start(e)}
+          className="relative aspect-16/10 sm:aspect-16/9 max-h-[34dvh] sm:max-h-[38dvh] [@media(max-height:520px)]:aspect-auto [@media(max-height:520px)]:h-40 [@media(max-height:520px)]:max-h-none w-full shrink-0 bg-slate-950 rounded-t-[32px] sm:rounded-t-3xl overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing"
+        >
           <img
             src={displayImage}
             alt={place.name}
@@ -204,7 +210,10 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
           </div>
 
           {/* Barra superior de acciones (Cerrar y Compartir) */}
-          <div className="absolute top-4 sm:top-5 inset-x-3.5 sm:inset-x-5 flex items-center justify-between z-20">
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
+            className="absolute top-4 sm:top-5 inset-x-3.5 sm:inset-x-5 flex items-center justify-between z-20"
+          >
             <button
               onClick={onClose}
               className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-transform duration-100 ease-out cursor-pointer shadow-sm active:scale-95"
@@ -284,7 +293,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
         </div>
 
         {/* Contenido scrolleable del detalle */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-slate-800">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y [@media(max-height:520px)]:flex-none [@media(max-height:520px)]:overflow-visible p-5 sm:p-6 space-y-4 text-slate-800">
           {/* Título principal y ubicación con tracking negativo SF Pro */}
           <div>
             <h2 id="modal-place-title" className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-slate-900 leading-tight">

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, PanInfo } from 'framer-motion';
+import { motion, PanInfo, useDragControls } from 'framer-motion';
 import {
   X,
   Sparkles,
@@ -68,14 +68,15 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
   const [errorState, setErrorState] = useState<QuillaBotErrorResponse | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const inputRef = useRef<HTMLInputElement>(null);
+  const dragControls = useDragControls();
 
   // Bloqueo de scroll sin reflow
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
     return () => {
       if (!document.querySelector('[role="dialog"]')) {
-        document.body.style.overflow = '';
+        document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
       }
     };
@@ -286,7 +287,7 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pt-[72px] sm:pt-20 p-0 sm:p-4 md:p-6">
+    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6">
       {/* Backdrop Scrim */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -308,14 +309,19 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
         exit={{ y: '100%' }}
         transition={iosSpringMomentum}
         drag="y"
+        dragControls={dragControls}
+        dragListener={false}
         dragDirectionLock
         dragConstraints={{ top: 0 }}
         dragElastic={{ top: 0.05, bottom: 0.6 }}
         onDragEnd={handleDragEnd}
-        className="relative z-10 w-full max-w-md sm:max-w-lg bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl max-h-[calc(100dvh-4.5rem)] sm:max-h-[calc(100dvh-6rem)] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 touch-pan-y will-change-transform transform-gpu"
+        className="relative z-10 w-full max-w-md sm:max-w-lg bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl max-h-[92dvh] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 will-change-transform transform-gpu"
       >
-        {/* Cabecera estilo iOS */}
-        <div className="bg-white/85 backdrop-blur-xl border-b border-black/[0.06] px-5 pt-3 pb-4 shrink-0">
+        {/* Cabecera estilo iOS (zona de arrastre para cerrar) */}
+        <div
+          onPointerDown={(e) => dragControls.start(e)}
+          className="bg-white/85 backdrop-blur-xl border-b border-black/[0.06] px-5 pt-3 pb-4 shrink-0 touch-none cursor-grab active:cursor-grabbing"
+        >
           {/* iOS Grab Handle en móvil */}
           <div className="flex sm:hidden justify-center items-center pb-2.5">
             <div className="w-10 h-1.5 bg-slate-300 rounded-full" />
@@ -343,7 +349,10 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div
+              onPointerDown={(e) => e.stopPropagation()}
+              className="flex items-center gap-1.5 shrink-0"
+            >
               {(botResponse || errorState) && (
                 <button
                   type="button"
@@ -368,7 +377,7 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
         </div>
 
         {/* Cuerpo scrolleable */}
-        <div className="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <div className="p-4 sm:p-5 overflow-y-auto overscroll-contain touch-pan-y space-y-4 flex-1 min-h-0">
           {/* Píldoras de sugerencias rápidas */}
           <div className="space-y-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">

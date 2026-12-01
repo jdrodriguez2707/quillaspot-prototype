@@ -64,7 +64,7 @@ export const PlaceMapModal: React.FC<PlaceMapModalProps> = ({ place, onClose }) 
 
   return (
     <div
-      className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center pt-[72px] sm:pt-20 p-0 sm:p-4 md:p-6"
+      className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Scrim de fondo */}
@@ -87,7 +87,7 @@ export const PlaceMapModal: React.FC<PlaceMapModalProps> = ({ place, onClose }) 
         animate={{ y: 0, scale: 1 }}
         exit={{ y: '100%', scale: 0.98 }}
         transition={iosSpringMomentum}
-        className="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl h-[82dvh] sm:h-[78dvh] max-h-[680px] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 will-change-transform transform-gpu"
+        className="relative z-10 w-full max-w-md sm:max-w-lg md:max-w-xl bg-[#F2F2F7] rounded-t-[32px] sm:rounded-3xl h-[88dvh] sm:h-[82dvh] max-h-[calc(100dvh-1rem)] sm:max-h-[min(680px,calc(100dvh-2.5rem))] flex flex-col overflow-hidden shadow-2xl border-t sm:border border-white/60 will-change-transform transform-gpu"
       >
         {/* Cabecera estilo iOS Navigation Bar */}
         <div className="bg-white/90 backdrop-blur-xl border-b border-black/[0.06] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">

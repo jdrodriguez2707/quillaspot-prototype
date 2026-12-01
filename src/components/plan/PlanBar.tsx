@@ -104,7 +104,7 @@ export const PlanBar: React.FC<PlanBarProps> = ({
   return (
     <AnimatePresence custom={exitDirection}>
       {isVisible && plan.length > 0 && (
-        <div className="fixed bottom-[82px] inset-x-0 z-[60] flex justify-center px-4 pointer-events-none overflow-hidden">
+        <div className="fixed bottom-[82px] inset-x-0 z-[62] flex justify-center px-4 pointer-events-none overflow-hidden">
           <motion.div
             custom={exitDirection}
             variants={pillVariants}
