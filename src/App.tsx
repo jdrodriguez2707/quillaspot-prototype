@@ -30,8 +30,10 @@ import { iosSpringSnappy } from './utils/physics';
 
 const CATEGORIES: PlaceCategory[] = [
   'Gastronomía',
+  'Playas y Brisa',
   'Ecoturismo',
-  'Cultura y Ocio',
+  'Cultura y Tradición',
+  'Nocturno y Tragos',
 ];
 
 const MOODS: MoodFilterOption[] = [

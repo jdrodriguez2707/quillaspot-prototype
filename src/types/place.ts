@@ -1,8 +1,10 @@
 export type PlaceCategory = 
   | 'Todos' 
   | 'Gastronomía' 
+  | 'Playas y Brisa' 
   | 'Ecoturismo' 
-  | 'Cultura y Ocio';
+  | 'Cultura y Tradición'
+  | 'Nocturno y Tragos';
 
 export type PlaceMood =
   | 'En Pareja'

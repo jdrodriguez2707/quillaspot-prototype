@@ -10,10 +10,22 @@
     "shortDescription": "Mercado gastronómico a orillas del Río Magdalena con más de 20 cocinas locales y caribeñas.",
     "fullDescription": "Espacio gastronómico y cultural cubierto ubicado en el Gran Malecón. Reúne propuestas de comida típica barranquillera, parrilla, mariscos y comida internacional con vista panorámica al río.",
     "imageUrl": "https://imagenes2.eltiempo.com/files/og_thumbnail/uploads/2024/10/25/671bd30bd1a91.jpeg",
-    "tags": ["Familiar", "Vista al Río", "Pet Friendly", "Comida Típica"],
-    "moods": ["En Familia", "Con Amigos", "Al Aire Libre"],
+    "tags": [
+      "Familiar",
+      "Vista al Río",
+      "Pet Friendly",
+      "Comida Típica"
+    ],
+    "moods": [
+      "En Familia",
+      "Con Amigos",
+      "Al Aire Libre"
+    ],
     "address": "Gran Malecón del Río, Sector Puerta de Oro, Barranquilla",
-    "coordinates": { "lat": 11.023061, "lng": -74.795999 },
+    "coordinates": {
+      "lat": 11.023061,
+      "lng": -74.795999
+    },
     "mapsUrl": "https://maps.google.com/?q=Caiman+del+Rio+Barranquilla",
     "whatsapp": "https://www.instagram.com/caimandelrio/",
     "whatsappMessage": "¡Hola! Los encontré en QuillaSpot y me gustaría consultar el menú y horarios de atención.",
@@ -22,7 +34,7 @@
   {
     "id": "castillo-de-salgar",
     "name": "Castillo de Salgar",
-    "category": "Cultura y Ocio",
+    "category": "Playas y Brisa",
     "municipality": "Puerto Colombia",
     "priceLevel": "Moderado",
     "priceDetail": "COP 35.000 – 70.000 por persona",
@@ -30,10 +42,22 @@
     "shortDescription": "Monumento histórico sobre un acantilado con vista espectacular al mar Caribe y restaurante.",
     "fullDescription": "Antigua aduana colonial restaurada en un acantilado marino. Es un punto emblemático para disfrutar de atardeceres frente al mar, tomar fotografías y disfrutar de gastronomía local y eventos.",
     "imageUrl": "https://clasarnoticias.com/wp-content/uploads/2022/04/Castillo-de-salgar-1080x723.jpg",
-    "tags": ["Atardecer", "Patrimonio", "Vista al Mar", "Fotografía"],
-    "moods": ["En Pareja", "Al Aire Libre", "Con Amigos"],
+    "tags": [
+      "Atardecer",
+      "Patrimonio",
+      "Vista al Mar",
+      "Fotografía"
+    ],
+    "moods": [
+      "En Pareja",
+      "Al Aire Libre",
+      "Con Amigos"
+    ],
     "address": "Corregimiento de Salgar, Puerto Colombia, Atlántico",
-    "coordinates": { "lat": 11.01822, "lng": -74.94165 },
+    "coordinates": {
+      "lat": 11.01822,
+      "lng": -74.94165
+    },
     "mapsUrl": "https://maps.google.com/?q=Castillo+de+Salgar+Atlantico",
     "whatsapp": "https://www.instagram.com/castillosalgar/",
     "whatsappMessage": "¡Hola! Los vi a través de QuillaSpot. ¿Tienen disponibilidad de mesas para este fin de semana?",
@@ -42,7 +66,7 @@
   {
     "id": "restaurante-la-cueva",
     "name": "Restaurante Bar La Cueva",
-    "category": "Gastronomía",
+    "category": "Nocturno y Tragos",
     "municipality": "Barranquilla",
     "priceLevel": "Prémium",
     "priceDetail": "COP 70.000 – 120.000 por persona",
@@ -50,10 +74,21 @@
     "shortDescription": "Lugar histórico de tertulia del Grupo de Barranquilla con cocina caribeña de autor.",
     "fullDescription": "Monumento cultural nacional donde se reunían Gabriel García Márquez y los intelectuales del Grupo de Barranquilla. Ofrece una experiencia gastronómica típica prémium acompañada de exposiciones de arte y música en vivo.",
     "imageUrl": "https://miredvista.co/wp-content/uploads/2024/08/La-CUEVA.jpg",
-    "tags": ["Cultura", "Música en Vivo", "Caribe Gourmet", "Histórico"],
-    "moods": ["En Pareja", "Con Amigos"],
+    "tags": [
+      "Cultura",
+      "Música en Vivo",
+      "Caribe Gourmet",
+      "Histórico"
+    ],
+    "moods": [
+      "En Pareja",
+      "Con Amigos"
+    ],
     "address": "Cra. 43 #59-03, Barrio Boston, Barranquilla",
-    "coordinates": { "lat": 10.985619, "lng": -74.796478 },
+    "coordinates": {
+      "lat": 10.985619,
+      "lng": -74.796478
+    },
     "mapsUrl": "https://maps.google.com/?q=Restaurante+La+Cueva+Barranquilla",
     "whatsapp": "+573165281603",
     "whatsappMessage": "¡Hola Restaurante La Cueva! Vi su perfil en QuillaSpot y quisiera consultar sobre reservas y eventos culturales.",
@@ -70,10 +105,22 @@
     "shortDescription": "Senderos peatonales elevados sobre manglares y avistamiento de aves en un ecosistema protegido.",
     "fullDescription": "El nuevo pulmón ecológico de la ciudad. Cuenta con senderos de madera sobre la laguna y el bosque de mangle, torres de avistamiento de aves migratorias y actividades de educación ambiental para toda la familia.",
     "imageUrl": "https://ecoturismocienagademallorquin.com/wp-content/uploads/2023/06/Proyecto-cienaga-de-mallorquin.jpg",
-    "tags": ["Naturaleza", "Senderismo", "Avistamiento de Aves", "Familiar"],
-    "moods": ["Al Aire Libre", "En Familia", "Plan Barato"],
+    "tags": [
+      "Naturaleza",
+      "Senderismo",
+      "Avistamiento de Aves",
+      "Familiar"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Familia",
+      "Plan Barato"
+    ],
     "address": "Corregimiento La Playa, Vía a Bocas de Ceniza, Barranquilla",
-    "coordinates": { "lat": 11.03501, "lng": -74.844505 },
+    "coordinates": {
+      "lat": 11.03501,
+      "lng": -74.844505
+    },
     "mapsUrl": "https://maps.google.com/?q=Ecoparque+Cienaga+de+Mallorquin",
     "whatsapp": "+573042499937",
     "whatsappMessage": "¡Hola! Vi la información de Mallorquín en QuillaSpot. ¿Me podrían confirmar los horarios de ingreso para este fin de semana?",
@@ -90,10 +137,22 @@
     "shortDescription": "Pueblo patrimonio artesanal del Atlántico con murales gigantes en los techos y artesanías en palma de iraca.",
     "fullDescription": "Destino cultural y tranquilo del Atlántico reconocido por sus talleres de tejido en palma de iraca, la Casa Museo del poeta Julio Flórez y el macromural en techos más grande de Colombia que se aprecia desde los miradores.",
     "imageUrl": "https://cloudfront-us-east-1.images.arcpublishing.com/semana/UTSNOSFBNRG7FNX3ZMX6JUBF5Y.jpeg",
-    "tags": ["Artesanías", "Pueblo Patrimonio", "Mirador", "Cultura Local"],
-    "moods": ["Al Aire Libre", "En Familia", "Plan Barato"],
+    "tags": [
+      "Artesanías",
+      "Pueblo Patrimonio",
+      "Mirador",
+      "Cultura Local"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Familia",
+      "Plan Barato"
+    ],
     "address": "Plaza Principal, Usiacurí, Atlántico",
-    "coordinates": { "lat": 10.742379, "lng": -74.977859 },
+    "coordinates": {
+      "lat": 10.742379,
+      "lng": -74.977859
+    },
     "mapsUrl": "https://maps.google.com/?q=Usiacuri+Atlantico",
     "whatsapp": "https://www.instagram.com/usiacuritours/",
     "whatsappMessage": "¡Buenas! Los vi en QuillaSpot. Quisiera contactar un guía local o información sobre los talleres de artesanías en Usiacurí.",
@@ -102,7 +161,7 @@
   {
     "id": "muelle-puerto-colombia",
     "name": "Plaza y Muelle de Puerto Colombia",
-    "category": "Cultura y Ocio",
+    "category": "Playas y Brisa",
     "municipality": "Puerto Colombia",
     "priceLevel": "Económico",
     "priceDetail": "Entrada libre · Comida de mar: COP 25.000 – 50.000",
@@ -110,10 +169,22 @@
     "shortDescription": "Muelle histórico restaurado, gastronomía de playa y malecón con brisa marina.",
     "fullDescription": "Punto de entrada de la modernidad a Colombia a inicios del siglo XX. Hoy cuenta con una amplia plaza de eventos, gastronomía marina frente a la playa y un paseo peatonal sobre los primeros 200 metros reconstruidos del histórico muelle.",
     "imageUrl": "https://www.notaseconomicas.com/wp-content/uploads/2024/08/GobernacionMuelle1888-1.jpg",
-    "tags": ["Playa", "Historia", "Comida de Mar", "Atardecer"],
-    "moods": ["Al Aire Libre", "En Pareja", "Plan Barato"],
+    "tags": [
+      "Playa",
+      "Historia",
+      "Comida de Mar",
+      "Atardecer"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Pareja",
+      "Plan Barato"
+    ],
     "address": "Malecón del Mar, Plaza Principal, Puerto Colombia, Atlántico",
-    "coordinates": { "lat": 10.989129, "lng": -74.955414 },
+    "coordinates": {
+      "lat": 10.989129,
+      "lng": -74.955414
+    },
     "mapsUrl": "https://maps.google.com/?q=Muelle+de+Puerto+Colombia",
     "whatsapp": "https://www.instagram.com/alcaldiadepuerto/",
     "whatsappMessage": "¡Hola! Vi el plan en QuillaSpot. ¿Qué actividades culturales o puestos gastronómicos tienen abiertos hoy en la plaza?",
@@ -130,10 +201,23 @@
     "shortDescription": "El antojo de la noche se resuelve aquí: hamburguesas, desgranados, picadas y comida rápida.",
     "fullDescription": "El antojo de la noche se resuelve aquí y rápido. Vengas con quien vengas, aquí todos comen bien: hamburguesas artesanales, salchipapas cargadas, suizos, mazorcadas y desgranados en un ambiente fresco, relajado y al aire libre con terraza para disfrutar con amigos y familia.",
     "imageUrl": "/assets/places/the-house-fast-food.png",
-    "tags": ["Comidas Rápidas", "Hamburguesas", "Desgranados", "Terraza", "Nocturno"],
-    "moods": ["Con Amigos", "Plan Barato", "Al Aire Libre"],
+    "tags": [
+      "Comidas Rápidas",
+      "Hamburguesas",
+      "Desgranados",
+      "Terraza",
+      "Nocturno"
+    ],
+    "moods": [
+      "Con Amigos",
+      "Plan Barato",
+      "Al Aire Libre"
+    ],
     "address": "Cra 21 #28 Esquina, Los Trupillos, Barranquilla, Atlántico",
-    "coordinates": { "lat": 10.959005, "lng": -74.783198 },
+    "coordinates": {
+      "lat": 10.959005,
+      "lng": -74.783198
+    },
     "mapsUrl": "https://maps.app.goo.gl/pGWmhnZGUgS4Foh97",
     "whatsapp": "https://api.whatsapp.com/send?phone=573012045537",
     "whatsappMessage": "¡Hola The House Fast Food! Los vi en QuillaSpot. ¿Me podrían compartir el menú de hoy y los tiempos de atención/domicilio?",
@@ -150,10 +234,25 @@
     "shortDescription": "El sabor que alegra tu día: helados, waffles, malteadas, fresas con crema y cervezas",
     "fullDescription": "El punto dulce perfecto para tardear o cerrar la noche en Barranquilla. Disfruta de helados artesanales en cono o copa, crujientes waffles recién horneados con toppings, malteadas espesas, copas gigantes de fresas con crema y cervezas bien frías en un ambiente acogedor para compartir con tu pareja, amigos o en familia.",
     "imageUrl": "/assets/places/ice-cream-house-restaurant.webp",
-    "tags": ["Helados", "Waffles", "Malteadas", "Postres", "Fresas con Crema", "Tardeo", "Familiar"],
-    "moods": ["En Pareja", "En Familia", "Plan Barato"],
+    "tags": [
+      "Helados",
+      "Waffles",
+      "Malteadas",
+      "Postres",
+      "Fresas con Crema",
+      "Tardeo",
+      "Familiar"
+    ],
+    "moods": [
+      "En Pareja",
+      "En Familia",
+      "Plan Barato"
+    ],
     "address": "Cra 21 #28 Esquina, Los Trupillos, Barranquilla, Atlántico",
-    "coordinates": { "lat": 10.958855, "lng": -74.783048 },
+    "coordinates": {
+      "lat": 10.958855,
+      "lng": -74.783048
+    },
     "mapsUrl": "https://maps.app.goo.gl/WpNUNLDQXw8jydML8",
     "whatsapp": "https://www.instagram.com/icecreamhouse2022/",
     "whatsappMessage": "¡Hola Ice Cream House! Los vi en QuillaSpot. ¿Me podrían compartir la carta de helados, postres y los sabores disponibles hoy?",
@@ -170,10 +269,23 @@
     "shortDescription": "¡El paraíso de las comidas venezolanas! Los mejores perros calientes y arepas gigantes.",
     "fullDescription": "El auténtico sabor de la comida callejera venezolana en Barranquilla. Déjate tentar por sus legendarios perros calientes cargados con salsas especiales, arepas cabimeras y rellenas a reventar, pepitos monumentales, hamburguesas y patacones con full carne mechada o pollo. Un plan nocturno obligado en La Unión para comer abundante, sabroso y con excelente sazón.",
     "imageUrl": "/assets/places/los-chamos-food.webp",
-    "tags": ["Comida Venezolana", "Perros Calientes", "Arepas Gigantes", "Pepitos", "Patacones", "Nocturno"],
-    "moods": ["Con Amigos", "Plan Barato"],
+    "tags": [
+      "Comida Venezolana",
+      "Perros Calientes",
+      "Arepas Gigantes",
+      "Pepitos",
+      "Patacones",
+      "Nocturno"
+    ],
+    "moods": [
+      "Con Amigos",
+      "Plan Barato"
+    ],
     "address": "Calle 35 #17-125, La Union, Barranquilla, Atlántico",
-    "coordinates": { "lat": 10.952683, "lng": -74.789402 },
+    "coordinates": {
+      "lat": 10.952683,
+      "lng": -74.789402
+    },
     "mapsUrl": "https://maps.app.goo.gl/NUxzaKcWtawqyc2X8",
     "whatsapp": "https://api.whatsapp.com/send?phone=573017754198",
     "whatsappMessage": "¡Hola Los Chamos Foods! Los vi en QuillaSpot. ¿Me podrían enviar el menú de hoy y la información para domicilios o pedidos?",
@@ -182,7 +294,7 @@
   {
     "id": "las-rocas",
     "name": "Las Rocas Restaurante",
-    "category": "Gastronomía",
+    "category": "Nocturno y Tragos",
     "municipality": "Barranquilla",
     "priceLevel": "Moderado",
     "priceDetail": "COP 40.000 – 60.000 por persona",
@@ -190,10 +302,23 @@
     "shortDescription": "El verdadero corazón y sabor típico colombiano: sazón de mamá, bandeja paisa y desayunos costeños.",
     "fullDescription": "Ganador del premio al Mejor Sabor Típico de la Costa (2025 y 2026), Las Rocas es el templo de la comida tradicional colombiana elaborada con recetas caseras y sazón de matronas cocineras. Famoso por su monumental bandeja paisa, desayunos típicos desde temprano, sopas caseras y carnes asadas, todo en un ambiente acogedor e instagrameable con paredes decoradas de dichos y frases de la cultura caribe.",
     "imageUrl": "/assets/places/restaurante-las-rocas.webp",
-    "tags": ["Comida Típica", "Bandeja Paisa", "Desayunos Costeños", "Sazón de Hogar", "Familiar", "Instagrameable"],
-    "moods": ["En Familia", "Con Amigos"],
+    "tags": [
+      "Comida Típica",
+      "Bandeja Paisa",
+      "Desayunos Costeños",
+      "Sazón de Hogar",
+      "Familiar",
+      "Instagrameable"
+    ],
+    "moods": [
+      "En Familia",
+      "Con Amigos"
+    ],
     "address": "Calle 35 #13C-08, La Union, Barranquilla, Atlántico",
-    "coordinates": { "lat": 10.949753, "lng": -74.789435 },
+    "coordinates": {
+      "lat": 10.949753,
+      "lng": -74.789435
+    },
     "mapsUrl": "https://maps.app.goo.gl/ne3b7cWswzE5edbD8",
     "whatsapp": "https://api.whatsapp.com/send?phone=573246126248",
     "whatsappMessage": "¡Hola Las Rocas! Los vi en QuillaSpot. ¿Me podrían compartir el menú del día, disponibilidad de mesas o información de domicilios?",
@@ -202,7 +327,7 @@
   {
     "id": "el-patio-de-la-21",
     "name": "El Patio De La 21",
-    "category": "Gastronomía",
+    "category": "Nocturno y Tragos",
     "municipality": "Barranquilla",
     "priceLevel": "Moderado",
     "priceDetail": "COP 35.000 – 65.000 por persona",
@@ -210,10 +335,25 @@
     "shortDescription": "Gastronomía caribeña, cazuelas flambeadas, carnes a la parrilla y ambiente de patio tradicional.",
     "fullDescription": "Un auténtico rincón barranquillero en el tradicional barrio San José. Diseñado como el clásico patio costeño con mecedoras, plantas y temática carnavalera, El Patio De La 21 deleita con cazuelas de mariscos en llama en vivo, mojarras fritas, posta cartagenera, parrilladas y cócteles tropicales, acompañados de música en vivo y el mejor ambiente para celebrar en familia o entre amigos.",
     "imageUrl": "/assets/places/patio-de-la-21.webp",
-    "tags": ["Comida Caribeña", "Mariscos", "Parrilla", "Música en Vivo", "Patio Costeño", "Familiar", "Cócteles"],
-    "moods": ["En Familia", "Con Amigos", "Al Aire Libre"],
+    "tags": [
+      "Comida Caribeña",
+      "Mariscos",
+      "Parrilla",
+      "Música en Vivo",
+      "Patio Costeño",
+      "Familiar",
+      "Cócteles"
+    ],
+    "moods": [
+      "En Familia",
+      "Con Amigos",
+      "Al Aire Libre"
+    ],
     "address": "Cra. 21 #39-6, San José, Barranquilla, Atlántico",
-    "coordinates": { "lat": 10.96271, "lng": -74.79482 },
+    "coordinates": {
+      "lat": 10.96271,
+      "lng": -74.79482
+    },
     "mapsUrl": "https://maps.app.goo.gl/bKDVYaLB21ZjKecn7",
     "whatsapp": "https://api.whatsapp.com/send?phone=573006821618",
     "whatsappMessage": "¡Hola El Patio De La 21! Los vi en QuillaSpot. ¿Me podrían compartir el menú, la programación del fin de semana o disponibilidad de reservas?",
@@ -230,13 +370,504 @@
     "shortDescription": "¡El crunchy que Barranquilla necesitaba! Pollo broaster estilo americano, horneado, Crunchy Burger y bites.",
     "fullDescription": "Pollo broaster extra crujiente por fuera y jugoso por dentro, preparado al auténtico estilo americano, además de delicioso pollo al horno marinado con papa cocida, bollo y maduro. Descubre sus famosos combos individuales desde $19.900, la irresistible Crunchy Burger con filete apanado y queso mozzarella, y los Crunchy Bites con queso gratinado y maíz tierno en Miramar Plaza.",
     "imageUrl": "/assets/places/crunchy-ricuras.jpg",
-    "tags": ["Pollo Broaster", "Pollo al Horno", "Hamburguesas", "Crunchy Bites", "Combos", "Centro Comercial"],
-    "moods": ["Con Amigos", "En Familia", "Plan Barato"],
+    "tags": [
+      "Pollo Broaster",
+      "Pollo al Horno",
+      "Hamburguesas",
+      "Crunchy Bites",
+      "Combos",
+      "Centro Comercial"
+    ],
+    "moods": [
+      "Con Amigos",
+      "En Familia",
+      "Plan Barato"
+    ],
     "address": "Miramar plaza Centro comercial, Tv. 44 #104-530, Tercer Piso, Local 306, Barranquilla, Atlántico",
-    "coordinates": { "lat": 11.003448, "lng": -74.835281 },
+    "coordinates": {
+      "lat": 11.003448,
+      "lng": -74.835281
+    },
     "mapsUrl": "https://maps.app.goo.gl/TPikCqVX9AnazXAT7",
     "whatsapp": "https://api.whatsapp.com/send?phone=573053433362",
     "whatsappMessage": "¡Hola Crunchy Ricuras! Los vi en QuillaSpot. ¿Me podrían confirmar el menú del día y los tiempos de entrega para domicilio?",
     "isFeatured": true
+  },
+  {
+    "id": "gran-malecon-puerta-de-oro",
+    "name": "Gran Malecón - Sector Puerta de Oro",
+    "category": "Ecoturismo",
+    "municipality": "Barranquilla",
+    "priceLevel": "Entrada libre",
+    "priceDetail": "Acceso libre · Alquiler de bicis desde COP 10.000",
+    "rating": 4.9,
+    "shortDescription": "El paseo ribereño más premiado de Colombia a orillas del Río Magdalena, con zonas recreativas y atardeceres mágicos.",
+    "fullDescription": "El Gran Malecón en el sector Puerta de Oro es el epicentro del ocio y la vida al aire libre en Barranquilla. Con más de 5 kilómetros de recorrido peatonal junto al imponente Río Magdalena, ofrece ciclorrutas, parques infantiles, zonas para mascotas, fuentes interactivas y una oferta cultural permanente. Es el lugar por excelencia para contemplar los mejores atardeceres dorados de la ciudad en pareja o en familia.",
+    "imageUrl": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Río Magdalena",
+      "Atardecer",
+      "Ciclorruta",
+      "Parque Infantil",
+      "Pet Friendly",
+      "Brisa Costeña"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Familia",
+      "En Pareja",
+      "Plan Barato"
+    ],
+    "address": "Vía 40 con Calle 79, Gran Malecón, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 11.0263,
+      "lng": -74.7932
+    },
+    "mapsUrl": "https://maps.google.com/?q=Gran+Malecon+Puerta+de+Oro+Barranquilla",
+    "whatsapp": "https://www.instagram.com/granmaleconbaq/",
+    "whatsappMessage": "¡Hola Gran Malecón! Los vi en QuillaSpot. ¿Qué eventos culturales y actividades tienen programadas para este fin de semana?",
+    "isFeatured": true
+  },
+  {
+    "id": "pradomar-playa-miramar",
+    "name": "Playas de Pradomar & Miramar",
+    "category": "Playas y Brisa",
+    "municipality": "Puerto Colombia",
+    "priceLevel": "Moderado",
+    "priceDetail": "COP 25.000 – 60.000 por persona",
+    "rating": 4.7,
+    "shortDescription": "Playa caribeña, surf, atardeceres dorados y gastronomía de mar junto a los acantilados de Puerto Colombia.",
+    "fullDescription": "Pradomar es una de las playas más vibrantes y queridas del Atlántico. Ubicada a solo 20 minutos de Barranquilla, combina el encanto de los kioscos de mariscos tradicionales con escuelas de surf, cafés bohemios y terrazas playeras con cócteles tropicales y música lounge al caer la tarde. Perfecta para un día de sol, descanso entre amigos o una escapada romántica frente al mar.",
+    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Playa",
+      "Surf",
+      "Atardecer",
+      "Ceviches",
+      "Cócteles",
+      "Brisa Marina"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Pareja",
+      "Con Amigos"
+    ],
+    "address": "Carrera 23 #1A-15, Pradomar, Puerto Colombia, Atlántico",
+    "coordinates": {
+      "lat": 11.005031,
+      "lng": -74.951172
+    },
+    "mapsUrl": "https://maps.google.com/?q=Pradomar+Puerto+Colombia",
+    "whatsapp": "https://www.instagram.com/hotelpradomar/",
+    "whatsappMessage": "¡Hola! Vi el plan de Pradomar en QuillaSpot. ¿Tienen disponibilidad de camas playeras o reservas para este fin de semana?",
+    "isFeatured": true
+  },
+  {
+    "id": "casa-del-carnaval-barrio-abajo",
+    "name": "Casa del Carnaval & Barrio Abajo",
+    "category": "Cultura y Tradición",
+    "municipality": "Barranquilla",
+    "priceLevel": "Económico",
+    "priceDetail": "Entrada interactiva COP 15.000 por persona",
+    "rating": 4.8,
+    "shortDescription": "El corazón de la fiesta patrimonial más grande de Colombia, máscaras, disfraces e historia viva carnavalera.",
+    "fullDescription": "Enclavada en el emblemático Barrio Abajo, cuna cultural y artística de Barranquilla, la Casa del Carnaval ofrece una inmersión interactiva en la historia, danzas y personajes de la fiesta declarada Patrimonio de la Humanidad por la UNESCO. Recorre la Sala de Reinas, admira vestuarios fastuosos de cumbia, garabato y marimonda, y disfruta de talleres de tambores y máscaras artesanales.",
+    "imageUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Carnaval de Barranquilla",
+      "Cultura",
+      "Patrimonio",
+      "Marimonda",
+      "Danza",
+      "Barrio Abajo"
+    ],
+    "moods": [
+      "En Familia",
+      "Con Amigos",
+      "Plan Barato"
+    ],
+    "address": "Cra. 54 #49B-39, Barrio Abajo, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 10.9936,
+      "lng": -74.7818
+    },
+    "mapsUrl": "https://maps.google.com/?q=Casa+del+Carnaval+Barranquilla",
+    "whatsapp": "https://www.instagram.com/carnavalbaq/",
+    "whatsappMessage": "¡Hola Casa del Carnaval! Los vi en QuillaSpot y quisiera confirmar horarios de recorridos guiados y tarifas.",
+    "isFeatured": true
+  },
+  {
+    "id": "bocas-de-ceniza",
+    "name": "Bocas de Ceniza & Tajamar Occidental",
+    "category": "Playas y Brisa",
+    "municipality": "Barranquilla",
+    "priceLevel": "Económico",
+    "priceDetail": "Transporte moto-tren artesanal COP 15.000 – 25.000",
+    "rating": 4.6,
+    "shortDescription": "El punto exacto donde las aguas marrones del Río Magdalena se funden con el azul del Mar Caribe.",
+    "fullDescription": "Una aventura ecológica y paisajística única en el Caribe colombiano. A través del pintoresco barrio Las Flores se aborda el tradicional moto-tren artesanal sobre los rieles del tajamar occidental hasta llegar al faro terminal. Durante el viaje se aprecia la colosal desembocadura fluvial, aves migratorias, pescadores tradicionales y la inmensidad del horizonte oceánico.",
+    "imageUrl": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Río y Mar",
+      "Aventura",
+      "Tren Artesanal",
+      "Fotografía",
+      "Naturaleza",
+      "Las Flores"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "Con Amigos",
+      "Plan Barato"
+    ],
+    "address": "Tajamar Occidental, Vía Las Flores, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 11.0567,
+      "lng": -74.8512
+    },
+    "mapsUrl": "https://maps.google.com/?q=Bocas+de+Ceniza+Barranquilla",
+    "whatsapp": "https://api.whatsapp.com/send?phone=573145892341",
+    "whatsappMessage": "¡Hola! Vi el recorrido a Bocas de Ceniza en QuillaSpot. ¿A qué hora salen los transportes del tajamar hoy?",
+    "isFeatured": false
+  },
+  {
+    "id": "cucayo-tradicion-costena",
+    "name": "Cucayo Tradición Costeña",
+    "category": "Gastronomía",
+    "municipality": "Barranquilla",
+    "priceLevel": "Moderado",
+    "priceDetail": "COP 35.000 – 68.000 por persona",
+    "rating": 4.7,
+    "shortDescription": "Homenaje gastronómico a la cocina caribeña de abuela, arroz apastelado con cucayo crujiente y posta negra.",
+    "fullDescription": "Cucayo rescata el sabor entrañable de las cocinas del Caribe colombiano, donde el arroz 'pegao' o cucayo es el tesoro más codiciado. En una ambientación llena de detalles nostálgicos y música sabanera, sirven arroces caldosos en concha, posta cartagenera, mote de queso, chicharrón con bollo limpio y limonadas de coco celestiales.",
+    "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Comida Típica",
+      "Cucayo",
+      "Posta Cartagenera",
+      "Mote de Queso",
+      "Arroz de Lisa",
+      "Tradición Costeña"
+    ],
+    "moods": [
+      "Con Amigos",
+      "En Familia",
+      "En Pareja"
+    ],
+    "address": "Cra. 49C #76-189, Alto Prado, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 11.0028,
+      "lng": -74.8189
+    },
+    "mapsUrl": "https://maps.google.com/?q=Cucayo+Restaurante+Barranquilla",
+    "whatsapp": "https://www.instagram.com/cucayo_baq/",
+    "whatsappMessage": "¡Hola Cucayo! Los vi en QuillaSpot. ¿Me podrían compartir el menú del día y disponibilidad de reservas?",
+    "isFeatured": false
+  },
+  {
+    "id": "fabrica-de-cultura",
+    "name": "Fábrica de Cultura",
+    "category": "Cultura y Tradición",
+    "municipality": "Barranquilla",
+    "priceLevel": "Entrada libre",
+    "priceDetail": "Entrada libre a muestras, galerías y auditorio",
+    "rating": 4.7,
+    "shortDescription": "Joyas de arquitectura contemporánea, galerías de arte, danza y talleres creativos en el corazón cultural.",
+    "fullDescription": "Galardonada internacionalmente por su diseño bioclimático vanguardista, la Fábrica de Cultura es la sede de la Escuela Distrital de Arte y Tradiciones Populares (EDA). Sus nueve niveles albergan auditorios con tecnología acústica de punta, salas de ensayo de danza folclórica, talleres de escultura y amplias terrazas con vista panorámica de Barranquilla.",
+    "imageUrl": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Arquitectura",
+      "Galería de Arte",
+      "Danza",
+      "Escultura",
+      "Cultura",
+      "Fotografía Urbana"
+    ],
+    "moods": [
+      "Plan Barato",
+      "Con Amigos",
+      "En Pareja"
+    ],
+    "address": "Calle 40 con Carrera 50, Barrio Abajo, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 10.9942,
+      "lng": -74.7834
+    },
+    "mapsUrl": "https://maps.google.com/?q=Fabrica+de+Cultura+Barranquilla",
+    "whatsapp": "https://www.instagram.com/barranquillacpt/",
+    "whatsappMessage": "¡Hola Fábrica de Cultura! Los vi en QuillaSpot. ¿Qué exposiciones y eventos tienen abiertos al público esta semana?",
+    "isFeatured": false
+  },
+  {
+    "id": "parque-biotematico-megua",
+    "name": "Parque Biotemático Megua",
+    "category": "Ecoturismo",
+    "municipality": "Galapa",
+    "priceLevel": "Moderado",
+    "priceDetail": "Entrada COP 28.000 adultos / COP 24.000 niños",
+    "rating": 4.8,
+    "shortDescription": "Granja interactiva, senderos ecológicos en bosque seco tropical, mariposario y fauna silvestre rescatada.",
+    "fullDescription": "A tan solo 15 minutos de Barranquilla por la Cordialidad, Megua es un paraíso de 32 hectáreas de bosque seco tropical. Ideal para planes en familia y desconexión total: cuenta con senderos guiados por biólogos, laberinto vegetal, alimentación interactiva de animales de granja, vivero botánico, mariposario y zonas de picnic bajo frondosos árboles.",
+    "imageUrl": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Granja Interactiva",
+      "Bosque Seco",
+      "Senderismo",
+      "Mariposario",
+      "Picnic",
+      "Familiar"
+    ],
+    "moods": [
+      "En Familia",
+      "Al Aire Libre",
+      "Con Amigos"
+    ],
+    "address": "Km 14 Vía Cordialidad, Vereda El Morro, Galapa, Atlántico",
+    "coordinates": {
+      "lat": 10.8351,
+      "lng": -74.9082
+    },
+    "mapsUrl": "https://maps.google.com/?q=Parque+Biotematico+Megua+Galapa",
+    "whatsapp": "https://api.whatsapp.com/send?phone=573106312648",
+    "whatsappMessage": "¡Hola Parque Megua! Los vi en QuillaSpot y quisiera consultar tarifas familiares y horarios para este fin de semana.",
+    "isFeatured": false
+  },
+  {
+    "id": "plaza-de-la-paz",
+    "name": "Plaza de la Paz & Catedral Metropolitana",
+    "category": "Cultura y Tradición",
+    "municipality": "Barranquilla",
+    "priceLevel": "Entrada libre",
+    "priceDetail": "Espacio público peatonal de acceso libre",
+    "rating": 4.6,
+    "shortDescription": "Punto de encuentro ciudadano, fuentes luminosas, esculturas de Rodrigo Arenas Betancourt y arquitectura sacra.",
+    "fullDescription": "La Plaza de la Paz Juan Pablo II es el gran ágora urbano de Barranquilla. Rematada por la imponente Catedral Metropolitana María Reina con su monumental vitral polícromo y la escultura 'Liberación de Cristo', la plaza cuenta con fuentes de agua danzantes, amplias explanadas para patinaje, eventos artísticos y una atmósfera fresca en las noches.",
+    "imageUrl": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Plaza Pública",
+      "Catedral",
+      "Escultura",
+      "Patinaje",
+      "Patrimonio",
+      "Fuentes"
+    ],
+    "moods": [
+      "Plan Barato",
+      "En Familia",
+      "Al Aire Libre"
+    ],
+    "address": "Calle 53 entre Carreras 45 y 46, Boston, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 10.9885,
+      "lng": -74.7905
+    },
+    "mapsUrl": "https://maps.google.com/?q=Plaza+de+la+Paz+Barranquilla",
+    "whatsapp": "https://www.instagram.com/alcaldiabarranquilla/",
+    "whatsappMessage": "¡Hola! Vi la información de la Plaza de la Paz en QuillaSpot. ¿Qué actividades culturales hay este fin de semana?",
+    "isFeatured": false
+  },
+  {
+    "id": "helados-de-la-43",
+    "name": "Helados Tradicionales de la 43",
+    "category": "Gastronomía",
+    "municipality": "Barranquilla",
+    "priceLevel": "Económico",
+    "priceDetail": "COP 5.000 – 16.000 por persona",
+    "rating": 4.6,
+    "shortDescription": "Heladería clásica barranquillera con más de 40 años endulzando tardes con zapote, corozo, tamarindo y níspero.",
+    "fullDescription": "Una auténtica parada obligada de nostalgia caribeña. Helados de la 43 ofrece paletas artesanales y helados de paila elaborados con pulpa 100% natural de frutas autóctonas de la Costa: zapote costeño, corozo, tamarindo, ciruela, níspero y guanábana. El plan dulce perfecto para refrescarse después de pasear por el centro o la carrera 43.",
+    "imageUrl": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Helados Artesanales",
+      "Frutas Costeñas",
+      "Corozo",
+      "Zapote",
+      "Postres",
+      "Plan Dulce"
+    ],
+    "moods": [
+      "En Familia",
+      "Plan Barato",
+      "En Pareja"
+    ],
+    "address": "Cra. 43 #70-34, Boston, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 10.9881,
+      "lng": -74.7972
+    },
+    "mapsUrl": "https://maps.google.com/?q=Cra+43+70-34+Barranquilla",
+    "whatsapp": "https://api.whatsapp.com/send?phone=573016421899",
+    "whatsappMessage": "¡Hola Helados de la 43! Los vi en QuillaSpot. ¿Qué sabores de frutas de temporada tienen disponibles hoy?",
+    "isFeatured": false
+  },
+  {
+    "id": "zoologico-de-barranquilla",
+    "name": "Zoológico de Barranquilla",
+    "category": "Cultura y Tradición",
+    "municipality": "Barranquilla",
+    "priceLevel": "Moderado",
+    "priceDetail": "Entrada general COP 26.000 – 32.000",
+    "rating": 4.7,
+    "shortDescription": "Santuario de conservación con más de 500 animales de 130 especies nativas y foráneas bajo un dosel tropical.",
+    "fullDescription": "Uno de los centros de educación y conservación ambiental más queridos de la región Caribe. Rodeado de árboles centenarios y jardines sombreados en el tradicional barrio La Concepción, alberga osos de anteojos, flamencos del Caribe, jaguares, nutrias de río y un fascinante herpetario. Cuenta con experiencias sensoriales y senderos interactivos pensados para todas las edades.",
+    "imageUrl": "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Zoológico",
+      "Conservación",
+      "Flamencos",
+      "Jaguar",
+      "Educación",
+      "Familiar"
+    ],
+    "moods": [
+      "En Familia",
+      "Al Aire Libre",
+      "Con Amigos"
+    ],
+    "address": "Calle 76 #68-40, La Concepción, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 11.010978,
+      "lng": -74.797999
+    },
+    "mapsUrl": "https://maps.google.com/?q=Zoologico+de+Barranquilla",
+    "whatsapp": "https://www.instagram.com/zoobaq/",
+    "whatsappMessage": "¡Hola Zoológico de Barranquilla! Los vi en QuillaSpot y quisiera información sobre horarios y compra de boletas en línea.",
+    "isFeatured": false
+  },
+  {
+    "id": "muelle-1888",
+    "name": "Muelle 1888 Centro Gastronómico",
+    "category": "Nocturno y Tragos",
+    "municipality": "Puerto Colombia",
+    "priceLevel": "Prémium",
+    "priceDetail": "COP 50.000 – 110.000 por persona",
+    "rating": 4.8,
+    "shortDescription": "Hito gastronómico costero que rinde homenaje a los inmigrantes europeos, caribeños y árabes que llegaron por el histórico muelle.",
+    "fullDescription": "Ubicado en la renovada plaza de Puerto Colombia a pasos del mar, Muelle 1888 es un moderno complejo gastronómico y arquitectónico de dos niveles. Integra cocinas del mundo que representan las olas migratorias (italiana, árabe, alemana, francesa y criolla) con vistas espectaculares al atardecer costero, coctelería de autor y música ambiental en vivo.",
+    "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Cocina Internacional",
+      "Gourmet",
+      "Muelle Histórico",
+      "Coctelería",
+      "Atardecer",
+      "Plaza Puerto"
+    ],
+    "moods": [
+      "En Pareja",
+      "Con Amigos",
+      "Al Aire Libre"
+    ],
+    "address": "Plaza Principal de Puerto Colombia, Malecón del Mar, Atlántico",
+    "coordinates": {
+      "lat": 10.9895,
+      "lng": -74.9542
+    },
+    "mapsUrl": "https://maps.google.com/?q=Muelle+1888+Puerto+Colombia",
+    "whatsapp": "https://www.instagram.com/muelle1888/",
+    "whatsappMessage": "¡Hola Muelle 1888! Los vi a través de QuillaSpot. ¿Tienen disponibilidad de mesas o menú para este fin de semana?",
+    "isFeatured": true
+  },
+  {
+    "id": "playas-de-tubara",
+    "name": "Playas de Tubará (Playa Mendoza)",
+    "category": "Playas y Brisa",
+    "municipality": "Tubará",
+    "priceLevel": "Moderado",
+    "priceDetail": "Alquiler de chozas COP 30.000 – 50.000 · Almuerzo típico COP 35.000",
+    "rating": 4.6,
+    "shortDescription": "Arenas doradas, oleaje sereno y privacidad para desconectar junto a la brisa marina del Atlántico.",
+    "fullDescription": "A unos 30 minutos de la capital, el litoral de Tubará en sectores como Playa Mendoza y Palmarito ofrece aguas cálidas, acantilados rojizos y una atmósfera mucho más íntima y relajada que las playas urbanas. Los kioscos locales sirven pescado fresco recién salido de la faena con patacones crocantes y agua de coco fría.",
+    "imageUrl": "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Playa Tranquila",
+      "Pescado Frito",
+      "Mar Caribe",
+      "Acantilados",
+      "Desconexión",
+      "Naturaleza"
+    ],
+    "moods": [
+      "Al Aire Libre",
+      "En Pareja",
+      "En Familia"
+    ],
+    "address": "Vía al Mar Km 35, Sector Playa Mendoza, Tubará, Atlántico",
+    "coordinates": {
+      "lat": 10.932,
+      "lng": -75.035
+    },
+    "mapsUrl": "https://maps.google.com/?q=Playa+Mendoza+Tubara+Atlantico",
+    "whatsapp": "https://api.whatsapp.com/send?phone=573126789456",
+    "whatsappMessage": "¡Hola! Vi el destino de Playas de Tubará en QuillaSpot. ¿Cómo está el estado de la vía y el oleaje hoy?",
+    "isFeatured": false
+  },
+  {
+    "id": "narcobollo-tradicion",
+    "name": "Narcobollo Tradición Costeña",
+    "category": "Gastronomía",
+    "municipality": "Barranquilla",
+    "priceLevel": "Económico",
+    "priceDetail": "COP 15.000 – 32.000 por persona",
+    "rating": 4.7,
+    "shortDescription": "El templo de los fritos costeños, carimañolas, arepas de huevo, butifarras y bollos de mazorca recién hechos.",
+    "fullDescription": "Con un nombre curioso y picante que hace parte de la memoria popular barranquillera, Narcobollo es una institución culinaria para desayunos y meriendas tradicionales. Aquí se degustan los mejores bollos limpios, de mazorca y de yuca, acompañados de queso costeño recién molido, suero costeño espeso, chicharrón crujiente y carimañolas de carne de primer nivel.",
+    "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Fritos Costeños",
+      "Arepa de Huevo",
+      "Carimañola",
+      "Suero Costeño",
+      "Bollo de Mazorca",
+      "Desayuno Típico"
+    ],
+    "moods": [
+      "En Familia",
+      "Plan Barato",
+      "Con Amigos"
+    ],
+    "address": "Cra. 43 #84-188, Campo Alegre, Barranquilla, Atlántico",
+    "coordinates": {
+      "lat": 11.0022,
+      "lng": -74.8152
+    },
+    "mapsUrl": "https://maps.google.com/?q=Narcobollo+Barranquilla",
+    "whatsapp": "https://www.instagram.com/narcobollooficial/",
+    "whatsappMessage": "¡Hola Narcobollo! Los vi en QuillaSpot. ¿Tienen bollos calientes y fritos disponibles para entrega?",
+    "isFeatured": false
+  },
+  {
+    "id": "museo-artesanias-galapa",
+    "name": "Museo Muga & Artesanías de Galapa",
+    "category": "Cultura y Tradición",
+    "municipality": "Galapa",
+    "priceLevel": "Económico",
+    "priceDetail": "Entrada y taller de pintura COP 10.000 – 25.000",
+    "rating": 4.8,
+    "shortDescription": "Cuna del tallado en madera náufraga y papel maché de los toritos, tigres y congos del Carnaval de Barranquilla.",
+    "fullDescription": "Galapa es la cuna ancestral de los artesanos que dan vida a las máscaras del Carnaval. El Museo Arqueológico de Galapa (Muga) y los talleres maestros permiten observar cómo troncos de ceiba y madera se transforman en toros y tigres polícromos. Los visitantes pueden pintar su propia minimáscara con maestros artesanos galaperos en una experiencia cultural inolvidable.",
+    "imageUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+    "tags": [
+      "Artesanías",
+      "Máscaras",
+      "Tallado en Madera",
+      "Arqueología Mokaná",
+      "Patrimonio",
+      "Talleres"
+    ],
+    "moods": [
+      "Plan Barato",
+      "En Familia",
+      "Con Amigos"
+    ],
+    "address": "Calle 8 #13-45, Centro, Galapa, Atlántico",
+    "coordinates": {
+      "lat": 10.8974,
+      "lng": -74.8872
+    },
+    "mapsUrl": "https://maps.google.com/?q=Museo+Muga+Galapa+Atlantico",
+    "whatsapp": "https://www.instagram.com/alcaldiagalapa/",
+    "whatsappMessage": "¡Hola! Vi el Museo de Galapa en QuillaSpot. ¿Tienen talleres de máscaras abiertos para este fin de semana?",
+    "isFeatured": false
   }
 ]
