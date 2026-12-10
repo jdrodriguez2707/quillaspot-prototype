@@ -160,13 +160,46 @@ export default function App() {
     return counts;
   }, [places]);
 
-  // Top destacados para el carrusel horizontal (máximo 10, ordenados por calificación)
+  // Orden rotativo equitativo por sesión:
+  // 1. Lugares suscritos (isFeatured: true) tienen prioridad máxima y rotan equitativamente en cada sesión.
+  // 2. Lugares no suscritos (isFeatured: false) aparecen después en orden aleatorio en cada sesión.
+  const sessionOrderMap = useMemo(() => {
+    const featured = (rawPlaces as Place[]).filter((p) => p.isFeatured);
+    const nonFeatured = (rawPlaces as Place[]).filter((p) => !p.isFeatured);
+
+    // Algoritmo Fisher-Yates para barajado imparcial por apertura de app
+    const shuffleArray = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const shuffledFeatured = shuffleArray(featured);
+    const shuffledNonFeatured = shuffleArray(nonFeatured);
+
+    const map: Record<string, number> = {};
+    [...shuffledFeatured, ...shuffledNonFeatured].forEach((place, index) => {
+      map[place.id] = index;
+    });
+
+    return map;
+  }, []);
+
+  // Top destacados para el carrusel horizontal (máximo 10, con rotación equitativa entre suscritos)
   const featuredPlaces = useMemo(() => {
     return places
       .filter((place) => place.isFeatured)
-      .sort((a, b) => b.rating - a.rating)
+      // Orden por calificación comentado temporalmente por modelo de negocio:
+      // .sort((a, b) => b.rating - a.rating)
+      .sort(
+        (a, b) =>
+          (sessionOrderMap[a.id] ?? 0) - (sessionOrderMap[b.id] ?? 0)
+      )
       .slice(0, 10);
-  }, [places]);
+  }, [places, sessionOrderMap]);
 
   // Filtrado resiliente con normalización de acentos y campos completos
   const filteredAndSortedPlaces = useMemo(() => {
@@ -194,22 +227,34 @@ export default function App() {
         }))
         .filter((entry) => entry.score > 0)
         .sort((a, b) => {
-          if (b.score !== a.score) return b.score - a.score;
+          // Prioridad 1: Lugares suscritos (isFeatured: true) siempre primero en coincidencias
           if (a.place.isFeatured && !b.place.isFeatured) return -1;
           if (!a.place.isFeatured && b.place.isFeatured) return 1;
-          return b.place.rating - a.place.rating;
+
+          // Prioridad 2: Mayor relevancia en score de búsqueda
+          if (b.score !== a.score) return b.score - a.score;
+
+          // Desempate por orden rotativo de la sesión (calificación comentada por modelo de negocio):
+          // return b.place.rating - a.place.rating;
+          return (
+            (sessionOrderMap[a.place.id] ?? 0) -
+            (sessionOrderMap[b.place.id] ?? 0)
+          );
         });
 
       return scored.map((entry) => entry.place);
     }
 
-    // 4. Regla estricta de negocio sin búsqueda activa: isFeatured: true primero, luego mayor rating
+    // 4. Regla estricta de negocio sin búsqueda activa:
+    // Suscritos (isFeatured: true) primero en orden rotativo, luego no suscritos en orden aleatorio
     return result.sort((a, b) => {
       if (a.isFeatured && !b.isFeatured) return -1;
       if (!a.isFeatured && b.isFeatured) return 1;
-      return b.rating - a.rating;
+      // Calificación comentada por modelo de negocio:
+      // return b.rating - a.rating;
+      return (sessionOrderMap[a.id] ?? 0) - (sessionOrderMap[b.id] ?? 0);
     });
-  }, [places, selectedCategory, selectedMood, searchTerm]);
+  }, [places, selectedCategory, selectedMood, searchTerm, sessionOrderMap]);
 
   // Detección de deep-link ?place=ID, ?plan=ID1,ID2 y ?map=1 al cargar o navegar con historial (popstate)
   useEffect(() => {

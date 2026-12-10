@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Star, MapPin, Sparkles, ChevronRight, Plus, Check } from 'lucide-react';
+import { MapPin, Sparkles, ChevronRight, Plus, Check } from 'lucide-react';
+// import { Star } from 'lucide-react'; // Calificaciones comentadas temporalmente por modelo de negocio
 import { Place } from '../../types/place';
 
 interface PlaceCardProps {
@@ -133,17 +134,19 @@ export const PlaceCard: React.FC<PlaceCardProps> = ({
           </div>
         </div>
 
-        {/* Información superpuesta inferior sobre la imagen (Municipio y Calificación) */}
+        {/* Información superpuesta inferior sobre la imagen (Municipio y Calificación comentada) */}
         <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between text-white text-xs">
           <span className="inline-flex items-center gap-1 font-medium bg-black/40 backdrop-blur-md px-2 py-0.5 rounded-lg text-[11px]">
             <MapPin className="w-3 h-3 text-amber-300" />
             {place.municipality}
           </span>
 
+          {/* Calificación comentada temporalmente por modelo de negocio:
           <span className="inline-flex items-center gap-1 font-bold bg-amber-500/90 backdrop-blur-md px-2 py-0.5 rounded-lg text-[11px]">
             <Star className="w-3.5 h-3.5 fill-yellow-200 text-yellow-200" />
             <span className="tabular-nums">{place.rating.toFixed(1)}</span>
           </span>
+          */}
         </div>
       </div>
 

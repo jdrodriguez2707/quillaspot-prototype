@@ -3,7 +3,7 @@ import { motion, AnimatePresence, PanInfo, useDragControls } from 'framer-motion
 import { 
   X, 
   MapPin, 
-  Star, 
+  // Star, // Calificaciones comentadas temporalmente por modelo de negocio
   Sparkles, 
   MessageCircle,
   Instagram,
@@ -286,10 +286,12 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                 </div>
               </div>
 
+              {/* Calificación comentada temporalmente por modelo de negocio:
               <span className="h-6 inline-flex items-center gap-1 font-bold bg-amber-500 px-2.5 rounded-full text-xs shadow-xs">
                 <Star className="w-3.5 h-3.5 fill-yellow-200 text-yellow-200" />
                 <span className="tabular-nums">{place.rating.toFixed(1)}</span>
               </span>
+              */}
             </div>
           </div>
 

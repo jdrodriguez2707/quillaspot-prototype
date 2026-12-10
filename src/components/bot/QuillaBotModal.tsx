@@ -5,7 +5,7 @@ import {
   Sparkles,
   Send,
   MapPin,
-  Star,
+  // Star, // Calificaciones comentadas temporalmente por modelo de negocio
   Plus,
   Check,
   AlertTriangle,
@@ -117,7 +117,8 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
   const defaultCatalogSuggestions = useMemo(() => {
     return catalog
       .filter((place) => place.isFeatured)
-      .sort((a, b) => b.rating - a.rating)
+      // Orden por calificación comentado temporalmente por modelo de negocio:
+      // .sort((a, b) => b.rating - a.rating)
       .slice(0, 2);
   }, [catalog]);
 
@@ -231,10 +232,12 @@ export const QuillaBotModal: React.FC<QuillaBotModalProps> = ({
             <h4 className="text-sm font-bold text-slate-900 truncate group-hover:text-amber-600 transition-colors">
               {place.name}
             </h4>
+            {/* Calificación comentada temporalmente por modelo de negocio:
             <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-600 shrink-0 tabular-nums">
               <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
               {place.rating.toFixed(1)}
             </span>
+            */}
           </div>
 
           <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate">

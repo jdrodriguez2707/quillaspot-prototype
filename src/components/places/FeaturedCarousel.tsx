@@ -6,7 +6,7 @@ import {
   MapPin,
   Plus,
   Sparkles,
-  Star,
+  // Star, // Calificaciones comentadas temporalmente por modelo de negocio
 } from 'lucide-react';
 import { Place } from '../../types/place';
 
@@ -121,13 +121,15 @@ export const FeaturedCarousel: React.FC<FeaturedCarouselProps> = ({
               {/* Gradiente para alto contraste en badges y texto editorial */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/25 pointer-events-none" />
 
-              {/* Barra superior: Rating + Botón rápido Al Plan */}
+              {/* Barra superior: Rating (comentado) + Botón rápido Al Plan */}
               <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-end gap-2 pointer-events-none">
                 <div className="flex items-center gap-1.5">
+                  {/* Calificación comentada temporalmente por modelo de negocio:
                   <span className="h-6 inline-flex items-center gap-1 px-2 rounded-full text-[11px] font-bold bg-black/50 backdrop-blur-md text-white border border-white/15 tabular-nums">
                     <Star className="w-3 h-3 fill-amber-400 text-amber-400 shrink-0" />
                     <span>{place.rating.toFixed(1)}</span>
                   </span>
+                  */}
 
                   <button
                     type="button"

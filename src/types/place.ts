@@ -27,7 +27,7 @@ export interface Place {
   municipality: string;
   priceLevel: string; // 'Entrada libre' | 'Económico' | 'Moderado' | 'Prémium'
   priceDetail?: string; // Para la vista de detalle
-  rating: number;
+  rating?: number; // Calificaciones desactivadas temporalmente en UI y ordenamiento
   shortDescription: string;
   fullDescription?: string;
   imageUrl: string;
