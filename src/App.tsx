@@ -45,8 +45,43 @@ const MOODS: MoodFilterOption[] = [
 const MAX_PLAN_PLACES = 4;
 const PLAN_STORAGE_KEY = 'quillaspot_plan_ids';
 
+const parsePlanFromSearch = (
+  search: string,
+  catalog: Place[]
+): Place[] | null => {
+  try {
+    const params = new URLSearchParams(search);
+    const rawPlan = params.get('plan');
+    if (!rawPlan) return null;
+
+    const uniqueIds = Array.from(
+      new Set(
+        rawPlan
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      )
+    );
+
+    const matched = uniqueIds
+      .map((id) => catalog.find((place) => place.id === id))
+      .filter((place): place is Place => Boolean(place))
+      .slice(0, MAX_PLAN_PLACES);
+
+    return matched.length > 0 ? matched : null;
+  } catch {
+    return null;
+  }
+};
+
 const loadInitialPlan = (catalog: Place[]): Place[] => {
   if (typeof window === 'undefined') return [];
+
+  const sharedPlan = parsePlanFromSearch(window.location.search, catalog);
+  if (sharedPlan) {
+    return sharedPlan;
+  }
+
   try {
     const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
     if (!raw) return [];
@@ -66,24 +101,47 @@ const loadInitialPlan = (catalog: Place[]): Place[] => {
   }
 };
 
+const getInitialSharedRouteState = (catalog: Place[]) => {
+  if (typeof window === 'undefined') {
+    return { hasSharedPlan: false, shouldOpenMap: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const sharedPlan = parsePlanFromSearch(window.location.search, catalog);
+  return {
+    hasSharedPlan: Boolean(sharedPlan),
+    shouldOpenMap: Boolean(sharedPlan) && params.get('map') === '1',
+  };
+};
+
 export default function App() {
   const [places] = useState<Place[]>(rawPlaces as Place[]);
+  const initialSharedRoute = useMemo(
+    () => getInitialSharedRouteState(rawPlaces as Place[]),
+    []
+  );
   const [selectedCategory, setSelectedCategory] = useState<PlaceCategory>('Todos');
   const [selectedMood, setSelectedMood] = useState<MoodFilterOption>('Todos los planes');
   const [searchTerm, setSearchTerm] = useState<string>('');
   
   // Estado para la sección de contenido activa (Home vs Tu plan)
-  const [contentTab, setContentTab] = useState<'home' | 'plan'>('home');
+  const [contentTab, setContentTab] = useState<'home' | 'plan'>(() =>
+    initialSharedRoute.hasSharedPlan ? 'plan' : 'home'
+  );
   // Estado para la pestaña seleccionada en el BottomTabBar (Home, Tu plan, QuillaBot)
-  const [activeTab, setActiveTab] = useState<AppTabId>('home');
+  const [activeTab, setActiveTab] = useState<AppTabId>(() =>
+    initialSharedRoute.hasSharedPlan ? 'plan' : 'home'
+  );
 
   // Estado para el Fluid Bottom Sheet de Detalle
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   // Estado para el modal de experiencia móvil en desktop
   const [isQrModalOpen, setIsQrModalOpen] = useState<boolean>(false);
 
-  // Estado Fase 2: Armar Plan (hasta 4 lugares, persistido en localStorage)
+  // Estado Fase 2: Armar Plan (hasta 4 lugares, persistido en localStorage y compartible vía ?plan=)
   const [plan, setPlan] = useState<Place[]>(() => loadInitialPlan(rawPlaces as Place[]));
+  const [isRouteMapOpen, setIsRouteMapOpen] = useState<boolean>(
+    () => initialSharedRoute.shouldOpenMap
+  );
   const [planBarLastUpdatedAt, setPlanBarLastUpdatedAt] = useState<number | null>(null);
   const [planToast, setPlanToast] = useState<PlanToastState | null>(null);
   // Estado Fase 3: QuillaBot (Asistente IA)
@@ -151,23 +209,34 @@ export default function App() {
     });
   }, [places, selectedCategory, selectedMood, searchTerm]);
 
-  // Detección de deep-link ?place=ID en la URL al cargar la página o al navegar con el historial (popstate)
+  // Detección de deep-link ?place=ID, ?plan=ID1,ID2 y ?map=1 al cargar o navegar con historial (popstate)
   useEffect(() => {
-    const syncPlaceFromUrl = () => {
+    const syncStateFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const placeId = params.get('place');
       if (placeId) {
         const found = places.find((p) => p.id === placeId);
         if (found) {
           setSelectedPlace(found);
-          return;
         }
+      } else {
+        setSelectedPlace(null);
+      }
+
+      const sharedPlan = parsePlanFromSearch(window.location.search, places);
+      if (sharedPlan) {
+        setPlan(sharedPlan);
+        setContentTab('plan');
+        setActiveTab('plan');
+        setIsRouteMapOpen(params.get('map') === '1');
+      } else {
+        setIsRouteMapOpen(false);
       }
     };
 
-    syncPlaceFromUrl();
-    window.addEventListener('popstate', syncPlaceFromUrl);
-    return () => window.removeEventListener('popstate', syncPlaceFromUrl);
+    syncStateFromUrl();
+    window.addEventListener('popstate', syncStateFromUrl);
+    return () => window.removeEventListener('popstate', syncStateFromUrl);
   }, [places]);
 
   const handleResetFilters = () => {
@@ -192,11 +261,22 @@ export default function App() {
     }
   };
 
-  // Sincronización del itinerario con localStorage
+  // Sincronización del itinerario con localStorage y URL compartible si ?plan= está activo
   useEffect(() => {
     try {
       const ids = plan.map((place) => place.id);
       window.localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(ids));
+
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('plan')) {
+        if (ids.length > 0) {
+          url.searchParams.set('plan', ids.join(','));
+        } else {
+          url.searchParams.delete('plan');
+          url.searchParams.delete('map');
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
     } catch {
       // Ignorar errores de almacenamiento
     }
@@ -279,7 +359,32 @@ export default function App() {
 
   const clearPlan = useCallback(() => {
     setPlan([]);
+    setIsRouteMapOpen(false);
     setPlanBarLastUpdatedAt(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('plan') || url.searchParams.has('map')) {
+      url.searchParams.delete('plan');
+      url.searchParams.delete('map');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, []);
+
+  const handleOpenRouteMap = useCallback(() => {
+    if (plan.length === 0) return;
+    setIsRouteMapOpen(true);
+    const url = new URL(window.location.href);
+    url.searchParams.set('plan', plan.map((p) => p.id).join(','));
+    url.searchParams.set('map', '1');
+    window.history.pushState({ routeMap: true }, '', url.toString());
+  }, [plan]);
+
+  const handleCloseRouteMap = useCallback(() => {
+    setIsRouteMapOpen(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('map')) {
+      url.searchParams.delete('map');
+      window.history.replaceState({}, '', url.toString());
+    }
   }, []);
 
   const handleOpenPlanFromDetail = useCallback(() => {
@@ -460,6 +565,9 @@ export default function App() {
             setContentTab('home');
             setActiveTab('home');
           }}
+          isRouteMapOpen={isRouteMapOpen}
+          onOpenRouteMap={handleOpenRouteMap}
+          onCloseRouteMap={handleCloseRouteMap}
         />
       )}
 

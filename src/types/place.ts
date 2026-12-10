@@ -13,6 +13,11 @@ export type PlaceMood =
 
 export type MoodFilterOption = 'Todos los planes' | PlaceMood;
 
+export interface PlaceCoordinates {
+  lat: number;
+  lng: number;
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -27,6 +32,7 @@ export interface Place {
   tags?: string[];
   moods: PlaceMood[];
   address?: string;
+  coordinates: PlaceCoordinates;
   mapsUrl: string;
   whatsapp: string;
   whatsappMessage: string;

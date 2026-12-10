@@ -99,3 +99,33 @@ body.modal-open::-webkit-scrollbar {
     scroll-behavior: auto !important;
   }
 }
+
+/* Estilo refinado para popups y marcadores de Leaflet en QuillaSpot */
+.quillaspot-leaflet-map {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.quillaspot-leaflet-map .leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.quillaspot-leaflet-map .leaflet-popup-content {
+  margin: 0;
+  width: 224px !important;
+}
+
+.quillaspot-leaflet-map .leaflet-popup-tip {
+  box-shadow: none;
+}
+
+.quillaspot-leaflet-map .leaflet-control-attribution {
+  font-size: 9px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  border-top-left-radius: 8px;
+}
