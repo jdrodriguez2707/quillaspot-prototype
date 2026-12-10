@@ -5,7 +5,6 @@ import {
   ChevronUp,
   ChevronDown,
   Trash2,
-  MessageCircle,
   Route,
   Compass,
   Map as MapIcon,
@@ -322,7 +321,12 @@ export const PlanView: React.FC<PlanViewProps> = ({
               rel="noopener noreferrer"
               className="w-full min-h-[48px] bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-3 px-5 rounded-2xl shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2.5 transition-transform duration-100 ease-out active:scale-[0.98] cursor-pointer text-sm sm:text-base"
             >
-              <MessageCircle className="w-5 h-5 fill-white shrink-0" />
+              <img
+                src="/assets/aistudio/image_634e68c4.png"
+                alt=""
+                className="w-5 h-5 object-contain shrink-0"
+                aria-hidden="true"
+              />
               <span>Compartir por WhatsApp</span>
             </a>
 

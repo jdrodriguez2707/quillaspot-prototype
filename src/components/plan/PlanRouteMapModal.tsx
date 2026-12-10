@@ -7,8 +7,6 @@ import {
   Route,
   Share2,
   Check,
-  MessageCircle,
-  ExternalLink,
   LocateFixed,
 } from 'lucide-react';
 import { Place } from '../../types/place';
@@ -506,7 +504,12 @@ export const PlanRouteMapModal: React.FC<PlanRouteMapModalProps> = ({
             rel="noopener noreferrer"
             className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold shadow-sm shadow-[#25D366]/20 transition-transform duration-100 ease-out active:scale-95 cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-white shrink-0" />
+            <img
+              src="/assets/aistudio/image_634e68c4.png"
+              alt=""
+              className="w-[18px] h-[18px] sm:w-5 sm:h-5 object-contain shrink-0"
+              aria-hidden="true"
+            />
             <span className="truncate">WhatsApp</span>
           </a>
 
@@ -514,10 +517,15 @@ export const PlanRouteMapModal: React.FC<PlanRouteMapModalProps> = ({
             href={googleMapsRouteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-transform duration-100 ease-out active:scale-95 cursor-pointer"
+            className="col-span-2 sm:col-span-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition-transform duration-100 ease-out active:scale-95 cursor-pointer"
           >
+            <img
+              src="/assets/aistudio/google-maps-black-icon_02965229.png"
+              alt=""
+              className="w-[18px] h-[18px] sm:w-5 sm:h-5 object-contain shrink-0"
+              aria-hidden="true"
+            />
             <span className="truncate">Navegar en Maps</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>
       </motion.div>

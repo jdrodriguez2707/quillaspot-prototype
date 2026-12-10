@@ -5,8 +5,7 @@ import {
   MapPin, 
   Star, 
   Sparkles, 
-  Navigation, 
-  MessageCircle, 
+  MessageCircle,
   Instagram,
   Info, 
   Wallet, 
@@ -398,7 +397,12 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                 onClick={() => setIsMapOpen(true)}
                 className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs sm:text-sm font-semibold transition-transform duration-100 ease-out active:scale-95 text-center shadow-2xs cursor-pointer"
               >
-                <Navigation className="w-4 h-4 text-slate-700" />
+                <img
+                  src="/assets/aistudio/google-maps-black-icon_02965229.png"
+                  alt=""
+                  className="w-[18px] h-[18px] sm:w-5 sm:h-5 object-contain shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Cómo llegar</span>
               </button>
 
@@ -409,7 +413,7 @@ export const PlaceDetailModal: React.FC<PlaceDetailModalProps> = ({
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs sm:text-sm font-semibold transition-transform duration-100 ease-out shadow-sm shadow-[#25D366]/20 active:scale-95 text-center cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 fill-white" />
+                <MessageCircle className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-white shrink-0" />
                 <span>Contactar</span>
               </a>
             </div>
