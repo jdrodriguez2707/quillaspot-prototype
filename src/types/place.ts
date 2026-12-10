@@ -67,4 +67,11 @@ export interface QuillaBotHistoryItem {
   content: string;
 }
 
+export interface QuillaBotChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  recommendedPlaceIds?: string[];
+}
+
 export type AppTabId = 'home' | 'plan' | 'quillabot';
