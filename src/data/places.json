@@ -394,38 +394,39 @@
     "isFeatured": true
   },
   {
-    "id": "gran-malecon-puerta-de-oro",
-    "name": "Gran Malecón - Sector Puerta de Oro",
-    "category": "Ecoturismo",
+    "id": "luna-del-rio",
+    "name": "Luna del Río (Gran Malecón)",
+    "category": "Cultura y Tradición",
     "municipality": "Barranquilla",
-    "priceLevel": "Entrada libre",
-    "priceDetail": "Acceso libre · Alquiler de bicis desde COP 10.000",
+    "priceLevel": "Económico",
+    "priceDetail": "COP 15.000 por persona (mayores de 2 años · Taquilla y TuBoleta)",
     "rating": 4.9,
-    "shortDescription": "El paseo ribereño más premiado de Colombia a orillas del Río Magdalena, con zonas recreativas y atardeceres mágicos.",
-    "fullDescription": "El Gran Malecón en el sector Puerta de Oro es el epicentro del ocio y la vida al aire libre en Barranquilla. Con más de 5 kilómetros de recorrido peatonal junto al imponente Río Magdalena, ofrece ciclorrutas, parques infantiles, zonas para mascotas, fuentes interactivas y una oferta cultural permanente. Es el lugar por excelencia para contemplar los mejores atardeceres dorados de la ciudad en pareja o en familia.",
-    "imageUrl": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+    "shortDescription": "Rueda panorámica de 65 metros en el Gran Malecón con 44 cabinas climatizadas y vista 360° al Río Magdalena.",
+    "fullDescription": "La icónica noria de Barranquilla ubicada en el Sector Recreodeportivo del Gran Malecón, justo detrás del Pabellón de Cristal. Con 65 metros de altura y 44 cabinas climatizadas con aire acondicionado e iluminación LED (capacidad hasta 6 personas por cabina), ofrece un recorrido de 15 a 20 minutos con vistas 360° al Río Magdalena, la ciudad y el Parque Isla Salamanca. Opera de martes a domingo y festivos de 10:00 a.m. a 10:00 p.m. (lunes hábiles cerrada por mantenimiento).",
+    "imageUrl": "/assets/places/luna-del-rio.jpg",
     "tags": [
+      "Rueda Panorámica",
+      "Gran Malecón",
       "Río Magdalena",
+      "Vista 360°",
       "Atardecer",
-      "Ciclorruta",
-      "Parque Infantil",
-      "Pet Friendly",
-      "Brisa Costeña"
+      "Cabinas Climatizadas"
     ],
     "moods": [
-      "Al Aire Libre",
       "En Familia",
       "En Pareja",
+      "Con Amigos",
+      "Al Aire Libre",
       "Plan Barato"
     ],
-    "address": "Vía 40 con Calle 79, Gran Malecón, Barranquilla, Atlántico",
+    "address": "Gran Malecón, Sector Recreodeportivo (detrás del Pabellón de Cristal), Barranquilla, Atlántico",
     "coordinates": {
-      "lat": 11.0263,
-      "lng": -74.7932
+      "lat": 11.01578,
+      "lng": -74.78901
     },
-    "mapsUrl": "https://maps.google.com/?q=Gran+Malecon+Puerta+de+Oro+Barranquilla",
+    "mapsUrl": "https://maps.google.com/?q=Luna+del+Rio+Gran+Malecon+Barranquilla",
     "whatsapp": "https://www.instagram.com/granmaleconbaq/",
-    "whatsappMessage": "¡Hola Gran Malecón! Los vi en QuillaSpot. ¿Qué eventos culturales y actividades tienen programadas para este fin de semana?",
+    "whatsappMessage": "¡Hola Gran Malecón! Vi Luna del Río en QuillaSpot y quisiera confirmar disponibilidad de horario y boletería para hoy.",
     "isFeatured": true
   },
   {
@@ -438,7 +439,7 @@
     "rating": 4.7,
     "shortDescription": "Playa caribeña, surf, atardeceres dorados y gastronomía de mar junto a los acantilados de Puerto Colombia.",
     "fullDescription": "Pradomar es una de las playas más vibrantes y queridas del Atlántico. Ubicada a solo 20 minutos de Barranquilla, combina el encanto de los kioscos de mariscos tradicionales con escuelas de surf, cafés bohemios y terrazas playeras con cócteles tropicales y música lounge al caer la tarde. Perfecta para un día de sol, descanso entre amigos o una escapada romántica frente al mar.",
-    "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/pradomar-playa-miramar.jpg",
     "tags": [
       "Playa",
       "Surf",
@@ -472,7 +473,7 @@
     "rating": 4.8,
     "shortDescription": "El corazón de la fiesta patrimonial más grande de Colombia, máscaras, disfraces e historia viva carnavalera.",
     "fullDescription": "Enclavada en el emblemático Barrio Abajo, cuna cultural y artística de Barranquilla, la Casa del Carnaval ofrece una inmersión interactiva en la historia, danzas y personajes de la fiesta declarada Patrimonio de la Humanidad por la UNESCO. Recorre la Sala de Reinas, admira vestuarios fastuosos de cumbia, garabato y marimonda, y disfruta de talleres de tambores y máscaras artesanales.",
-    "imageUrl": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/casa-del-carnaval-barrio-abajo.jpg",
     "tags": [
       "Carnaval de Barranquilla",
       "Cultura",
@@ -506,7 +507,7 @@
     "rating": 4.6,
     "shortDescription": "El punto exacto donde las aguas marrones del Río Magdalena se funden con el azul del Mar Caribe.",
     "fullDescription": "Una aventura ecológica y paisajística única en el Caribe colombiano. A través del pintoresco barrio Las Flores se aborda el tradicional moto-tren artesanal sobre los rieles del tajamar occidental hasta llegar al faro terminal. Durante el viaje se aprecia la colosal desembocadura fluvial, aves migratorias, pescadores tradicionales y la inmensidad del horizonte oceánico.",
-    "imageUrl": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/bocas-de-ceniza.webp",
     "tags": [
       "Río y Mar",
       "Aventura",
@@ -540,7 +541,7 @@
     "rating": 4.7,
     "shortDescription": "Homenaje gastronómico a la cocina caribeña de abuela, arroz apastelado con cucayo crujiente y posta negra.",
     "fullDescription": "Cucayo rescata el sabor entrañable de las cocinas del Caribe colombiano, donde el arroz 'pegao' o cucayo es el tesoro más codiciado. En una ambientación llena de detalles nostálgicos y música sabanera, sirven arroces caldosos en concha, posta cartagenera, mote de queso, chicharrón con bollo limpio y limonadas de coco celestiales.",
-    "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/cucayo-tradicion-costena.jpg",
     "tags": [
       "Comida Típica",
       "Cucayo",
@@ -574,7 +575,7 @@
     "rating": 4.7,
     "shortDescription": "Joyas de arquitectura contemporánea, galerías de arte, danza y talleres creativos en el corazón cultural.",
     "fullDescription": "Galardonada internacionalmente por su diseño bioclimático vanguardista, la Fábrica de Cultura es la sede de la Escuela Distrital de Arte y Tradiciones Populares (EDA). Sus nueve niveles albergan auditorios con tecnología acústica de punta, salas de ensayo de danza folclórica, talleres de escultura y amplias terrazas con vista panorámica de Barranquilla.",
-    "imageUrl": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/fabrica-de-cultura.jpg",
     "tags": [
       "Arquitectura",
       "Galería de Arte",
@@ -608,7 +609,7 @@
     "rating": 4.8,
     "shortDescription": "Granja interactiva, senderos ecológicos en bosque seco tropical, mariposario y fauna silvestre rescatada.",
     "fullDescription": "A tan solo 15 minutos de Barranquilla por la Cordialidad, Megua es un paraíso de 32 hectáreas de bosque seco tropical. Ideal para planes en familia y desconexión total: cuenta con senderos guiados por biólogos, laberinto vegetal, alimentación interactiva de animales de granja, vivero botánico, mariposario y zonas de picnic bajo frondosos árboles.",
-    "imageUrl": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/parque-biotematico-megua.jpg",
     "tags": [
       "Granja Interactiva",
       "Bosque Seco",
@@ -642,7 +643,7 @@
     "rating": 4.6,
     "shortDescription": "Punto de encuentro ciudadano, fuentes luminosas, esculturas de Rodrigo Arenas Betancourt y arquitectura sacra.",
     "fullDescription": "La Plaza de la Paz Juan Pablo II es el gran ágora urbano de Barranquilla. Rematada por la imponente Catedral Metropolitana María Reina con su monumental vitral polícromo y la escultura 'Liberación de Cristo', la plaza cuenta con fuentes de agua danzantes, amplias explanadas para patinaje, eventos artísticos y una atmósfera fresca en las noches.",
-    "imageUrl": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/plaza-de-la-paz.jpg",
     "tags": [
       "Plaza Pública",
       "Catedral",
@@ -676,7 +677,7 @@
     "rating": 4.6,
     "shortDescription": "Heladería clásica barranquillera con más de 40 años endulzando tardes con zapote, corozo, tamarindo y níspero.",
     "fullDescription": "Una auténtica parada obligada de nostalgia caribeña. Helados de la 43 ofrece paletas artesanales y helados de paila elaborados con pulpa 100% natural de frutas autóctonas de la Costa: zapote costeño, corozo, tamarindo, ciruela, níspero y guanábana. El plan dulce perfecto para refrescarse después de pasear por el centro o la carrera 43.",
-    "imageUrl": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/helados-de-la-43.webp",
     "tags": [
       "Helados Artesanales",
       "Frutas Costeñas",
@@ -710,7 +711,7 @@
     "rating": 4.7,
     "shortDescription": "Santuario de conservación con más de 500 animales de 130 especies nativas y foráneas bajo un dosel tropical.",
     "fullDescription": "Uno de los centros de educación y conservación ambiental más queridos de la región Caribe. Rodeado de árboles centenarios y jardines sombreados en el tradicional barrio La Concepción, alberga osos de anteojos, flamencos del Caribe, jaguares, nutrias de río y un fascinante herpetario. Cuenta con experiencias sensoriales y senderos interactivos pensados para todas las edades.",
-    "imageUrl": "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/zoologico-de-barranquilla.jpg",
     "tags": [
       "Zoológico",
       "Conservación",
@@ -744,7 +745,7 @@
     "rating": 4.8,
     "shortDescription": "Hito gastronómico costero que rinde homenaje a los inmigrantes europeos, caribeños y árabes que llegaron por el histórico muelle.",
     "fullDescription": "Ubicado en la renovada plaza de Puerto Colombia a pasos del mar, Muelle 1888 es un moderno complejo gastronómico y arquitectónico de dos niveles. Integra cocinas del mundo que representan las olas migratorias (italiana, árabe, alemana, francesa y criolla) con vistas espectaculares al atardecer costero, coctelería de autor y música ambiental en vivo.",
-    "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/muelle-1888.jpg",
     "tags": [
       "Cocina Internacional",
       "Gourmet",
@@ -778,7 +779,7 @@
     "rating": 4.6,
     "shortDescription": "Arenas doradas, oleaje sereno y privacidad para desconectar junto a la brisa marina del Atlántico.",
     "fullDescription": "A unos 30 minutos de la capital, el litoral de Tubará en sectores como Playa Mendoza y Palmarito ofrece aguas cálidas, acantilados rojizos y una atmósfera mucho más íntima y relajada que las playas urbanas. Los kioscos locales sirven pescado fresco recién salido de la faena con patacones crocantes y agua de coco fría.",
-    "imageUrl": "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/playas-de-tubara.jpg",
     "tags": [
       "Playa Tranquila",
       "Pescado Frito",
@@ -812,7 +813,7 @@
     "rating": 4.7,
     "shortDescription": "El templo de los fritos costeños, carimañolas, arepas de huevo, butifarras y bollos de mazorca recién hechos.",
     "fullDescription": "Con un nombre curioso y picante que hace parte de la memoria popular barranquillera, Narcobollo es una institución culinaria para desayunos y meriendas tradicionales. Aquí se degustan los mejores bollos limpios, de mazorca y de yuca, acompañados de queso costeño recién molido, suero costeño espeso, chicharrón crujiente y carimañolas de carne de primer nivel.",
-    "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/narcobollo-tradicion.webp",
     "tags": [
       "Fritos Costeños",
       "Arepa de Huevo",
@@ -846,7 +847,7 @@
     "rating": 4.8,
     "shortDescription": "Cuna del tallado en madera náufraga y papel maché de los toritos, tigres y congos del Carnaval de Barranquilla.",
     "fullDescription": "Galapa es la cuna ancestral de los artesanos que dan vida a las máscaras del Carnaval. El Museo Arqueológico de Galapa (Muga) y los talleres maestros permiten observar cómo troncos de ceiba y madera se transforman en toros y tigres polícromos. Los visitantes pueden pintar su propia minimáscara con maestros artesanos galaperos en una experiencia cultural inolvidable.",
-    "imageUrl": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+    "imageUrl": "/assets/places/museo-artesanias-galapa.jpg",
     "tags": [
       "Artesanías",
       "Máscaras",
