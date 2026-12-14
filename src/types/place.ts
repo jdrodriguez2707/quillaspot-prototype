@@ -1,8 +1,10 @@
 export type PlaceCategory = 
   | 'Todos' 
   | 'Gastronomía' 
+  | 'Playas y Brisa' 
   | 'Ecoturismo' 
-  | 'Cultura y Ocio';
+  | 'Cultura y Tradición'
+  | 'Nocturno y Tragos';
 
 export type PlaceMood =
   | 'En Pareja'
@@ -13,6 +15,11 @@ export type PlaceMood =
 
 export type MoodFilterOption = 'Todos los planes' | PlaceMood;
 
+export interface PlaceCoordinates {
+  lat: number;
+  lng: number;
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -20,13 +27,14 @@ export interface Place {
   municipality: string;
   priceLevel: string; // 'Entrada libre' | 'Económico' | 'Moderado' | 'Prémium'
   priceDetail?: string; // Para la vista de detalle
-  rating: number;
+  rating?: number; // Calificaciones desactivadas temporalmente en UI y ordenamiento
   shortDescription: string;
   fullDescription?: string;
   imageUrl: string;
   tags?: string[];
   moods: PlaceMood[];
   address?: string;
+  coordinates: PlaceCoordinates;
   mapsUrl: string;
   whatsapp: string;
   whatsappMessage: string;
@@ -57,6 +65,13 @@ export interface QuillaBotErrorResponse {
 export interface QuillaBotHistoryItem {
   role: 'user' | 'assistant';
   content: string;
+}
+
+export interface QuillaBotChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  recommendedPlaceIds?: string[];
 }
 
 export type AppTabId = 'home' | 'plan' | 'quillabot';

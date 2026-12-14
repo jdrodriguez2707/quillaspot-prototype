@@ -6,7 +6,6 @@ import {
   ChevronUp,
   ChevronDown,
   Trash2,
-  MessageCircle,
   Route,
 } from 'lucide-react';
 import { Place, PlanMoveDirection } from '../../types/place';
@@ -270,7 +269,12 @@ export const PlanModal: React.FC<PlanModalProps> = ({
             rel="noopener noreferrer"
             className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-semibold py-3.5 px-5 rounded-2xl shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2 transition-transform duration-100 ease-out active:scale-[0.98] cursor-pointer text-sm"
           >
-            <MessageCircle className="w-5 h-5 fill-white" />
+            <img
+              src="/assets/aistudio/image_634e68c4.png"
+              alt=""
+              className="w-5 h-5 object-contain shrink-0"
+              aria-hidden="true"
+            />
             <span>Compartir plan por WhatsApp</span>
           </a>
           <p className="text-[11px] text-center text-slate-400">

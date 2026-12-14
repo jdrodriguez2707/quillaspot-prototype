@@ -219,7 +219,7 @@ async function startServer() {
         category: place.category,
         municipality: place.municipality,
         priceLevel: place.priceLevel,
-        rating: place.rating,
+        // rating: place.rating, // Calificaciones comentadas temporalmente por modelo de negocio
         moods: place.moods,
         tags: place.tags ?? [],
         shortDescription: place.shortDescription,

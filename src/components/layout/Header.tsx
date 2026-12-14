@@ -94,10 +94,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenQrModal }) => {
 
         {/* Acciones del Header: Botón Abrir en Celular (Desktop/Tablet) + Clima */}
         <div className="flex items-center gap-2.5">
-          {/* Botón QR Abrir en Celular: Visible en sm/md/lg/xl, oculto en pantallas móviles pequeñas */}
+          {/* Botón QR Abrir en Celular: Visible solo en desktop (lg en adelante), oculto en móviles y tablets */}
           <button
             onClick={handleOpenQr}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-2xs active:scale-95 transition-all cursor-pointer"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 shadow-2xs active:scale-95 transition-all cursor-pointer"
             title="Abrir QuillaSpot en tu celular escaneando código QR"
           >
             <Smartphone className="w-3.5 h-3.5 text-amber-600" />

@@ -30,8 +30,10 @@ import { iosSpringSnappy } from './utils/physics';
 
 const CATEGORIES: PlaceCategory[] = [
   'Gastronomía',
+  'Playas y Brisa',
   'Ecoturismo',
-  'Cultura y Ocio',
+  'Cultura y Tradición',
+  'Nocturno y Tragos',
 ];
 
 const MOODS: MoodFilterOption[] = [
@@ -45,8 +47,43 @@ const MOODS: MoodFilterOption[] = [
 const MAX_PLAN_PLACES = 4;
 const PLAN_STORAGE_KEY = 'quillaspot_plan_ids';
 
+const parsePlanFromSearch = (
+  search: string,
+  catalog: Place[]
+): Place[] | null => {
+  try {
+    const params = new URLSearchParams(search);
+    const rawPlan = params.get('plan');
+    if (!rawPlan) return null;
+
+    const uniqueIds = Array.from(
+      new Set(
+        rawPlan
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      )
+    );
+
+    const matched = uniqueIds
+      .map((id) => catalog.find((place) => place.id === id))
+      .filter((place): place is Place => Boolean(place))
+      .slice(0, MAX_PLAN_PLACES);
+
+    return matched.length > 0 ? matched : null;
+  } catch {
+    return null;
+  }
+};
+
 const loadInitialPlan = (catalog: Place[]): Place[] => {
   if (typeof window === 'undefined') return [];
+
+  const sharedPlan = parsePlanFromSearch(window.location.search, catalog);
+  if (sharedPlan) {
+    return sharedPlan;
+  }
+
   try {
     const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
     if (!raw) return [];
@@ -66,22 +103,47 @@ const loadInitialPlan = (catalog: Place[]): Place[] => {
   }
 };
 
+const getInitialSharedRouteState = (catalog: Place[]) => {
+  if (typeof window === 'undefined') {
+    return { hasSharedPlan: false, shouldOpenMap: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const sharedPlan = parsePlanFromSearch(window.location.search, catalog);
+  return {
+    hasSharedPlan: Boolean(sharedPlan),
+    shouldOpenMap: Boolean(sharedPlan) && params.get('map') === '1',
+  };
+};
+
 export default function App() {
   const [places] = useState<Place[]>(rawPlaces as Place[]);
+  const initialSharedRoute = useMemo(
+    () => getInitialSharedRouteState(rawPlaces as Place[]),
+    []
+  );
   const [selectedCategory, setSelectedCategory] = useState<PlaceCategory>('Todos');
   const [selectedMood, setSelectedMood] = useState<MoodFilterOption>('Todos los planes');
   const [searchTerm, setSearchTerm] = useState<string>('');
   
-  // Estado para la sección activa de la app (Home, Tu plan, QuillaBot)
-  const [activeTab, setActiveTab] = useState<AppTabId>('home');
+  // Estado para la sección de contenido activa (Home vs Tu plan)
+  const [contentTab, setContentTab] = useState<'home' | 'plan'>(() =>
+    initialSharedRoute.hasSharedPlan ? 'plan' : 'home'
+  );
+  // Estado para la pestaña seleccionada en el BottomTabBar (Home, Tu plan, QuillaBot)
+  const [activeTab, setActiveTab] = useState<AppTabId>(() =>
+    initialSharedRoute.hasSharedPlan ? 'plan' : 'home'
+  );
 
   // Estado para el Fluid Bottom Sheet de Detalle
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
   // Estado para el modal de experiencia móvil en desktop
   const [isQrModalOpen, setIsQrModalOpen] = useState<boolean>(false);
 
-  // Estado Fase 2: Armar Plan (hasta 4 lugares, persistido en localStorage)
+  // Estado Fase 2: Armar Plan (hasta 4 lugares, persistido en localStorage y compartible vía ?plan=)
   const [plan, setPlan] = useState<Place[]>(() => loadInitialPlan(rawPlaces as Place[]));
+  const [isRouteMapOpen, setIsRouteMapOpen] = useState<boolean>(
+    () => initialSharedRoute.shouldOpenMap
+  );
   const [planBarLastUpdatedAt, setPlanBarLastUpdatedAt] = useState<number | null>(null);
   const [planToast, setPlanToast] = useState<PlanToastState | null>(null);
   // Estado Fase 3: QuillaBot (Asistente IA)
@@ -98,13 +160,46 @@ export default function App() {
     return counts;
   }, [places]);
 
-  // Top destacados para el carrusel horizontal (máximo 10, ordenados por calificación)
+  // Orden rotativo equitativo por sesión:
+  // 1. Lugares suscritos (isFeatured: true) tienen prioridad máxima y rotan equitativamente en cada sesión.
+  // 2. Lugares no suscritos (isFeatured: false) aparecen después en orden aleatorio en cada sesión.
+  const sessionOrderMap = useMemo(() => {
+    const featured = (rawPlaces as Place[]).filter((p) => p.isFeatured);
+    const nonFeatured = (rawPlaces as Place[]).filter((p) => !p.isFeatured);
+
+    // Algoritmo Fisher-Yates para barajado imparcial por apertura de app
+    const shuffleArray = <T,>(arr: T[]): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const shuffledFeatured = shuffleArray(featured);
+    const shuffledNonFeatured = shuffleArray(nonFeatured);
+
+    const map: Record<string, number> = {};
+    [...shuffledFeatured, ...shuffledNonFeatured].forEach((place, index) => {
+      map[place.id] = index;
+    });
+
+    return map;
+  }, []);
+
+  // Top destacados para el carrusel horizontal (máximo 10, con rotación equitativa entre suscritos)
   const featuredPlaces = useMemo(() => {
     return places
       .filter((place) => place.isFeatured)
-      .sort((a, b) => b.rating - a.rating)
+      // Orden por calificación comentado temporalmente por modelo de negocio:
+      // .sort((a, b) => b.rating - a.rating)
+      .sort(
+        (a, b) =>
+          (sessionOrderMap[a.id] ?? 0) - (sessionOrderMap[b.id] ?? 0)
+      )
       .slice(0, 10);
-  }, [places]);
+  }, [places, sessionOrderMap]);
 
   // Filtrado resiliente con normalización de acentos y campos completos
   const filteredAndSortedPlaces = useMemo(() => {
@@ -132,40 +227,63 @@ export default function App() {
         }))
         .filter((entry) => entry.score > 0)
         .sort((a, b) => {
-          if (b.score !== a.score) return b.score - a.score;
+          // Prioridad 1: Lugares suscritos (isFeatured: true) siempre primero en coincidencias
           if (a.place.isFeatured && !b.place.isFeatured) return -1;
           if (!a.place.isFeatured && b.place.isFeatured) return 1;
-          return b.place.rating - a.place.rating;
+
+          // Prioridad 2: Mayor relevancia en score de búsqueda
+          if (b.score !== a.score) return b.score - a.score;
+
+          // Desempate por orden rotativo de la sesión (calificación comentada por modelo de negocio):
+          // return b.place.rating - a.place.rating;
+          return (
+            (sessionOrderMap[a.place.id] ?? 0) -
+            (sessionOrderMap[b.place.id] ?? 0)
+          );
         });
 
       return scored.map((entry) => entry.place);
     }
 
-    // 4. Regla estricta de negocio sin búsqueda activa: isFeatured: true primero, luego mayor rating
+    // 4. Regla estricta de negocio sin búsqueda activa:
+    // Suscritos (isFeatured: true) primero en orden rotativo, luego no suscritos en orden aleatorio
     return result.sort((a, b) => {
       if (a.isFeatured && !b.isFeatured) return -1;
       if (!a.isFeatured && b.isFeatured) return 1;
-      return b.rating - a.rating;
+      // Calificación comentada por modelo de negocio:
+      // return b.rating - a.rating;
+      return (sessionOrderMap[a.id] ?? 0) - (sessionOrderMap[b.id] ?? 0);
     });
-  }, [places, selectedCategory, selectedMood, searchTerm]);
+  }, [places, selectedCategory, selectedMood, searchTerm, sessionOrderMap]);
 
-  // Detección de deep-link ?place=ID en la URL al cargar la página o al navegar con el historial (popstate)
+  // Detección de deep-link ?place=ID, ?plan=ID1,ID2 y ?map=1 al cargar o navegar con historial (popstate)
   useEffect(() => {
-    const syncPlaceFromUrl = () => {
+    const syncStateFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const placeId = params.get('place');
       if (placeId) {
         const found = places.find((p) => p.id === placeId);
         if (found) {
           setSelectedPlace(found);
-          return;
         }
+      } else {
+        setSelectedPlace(null);
+      }
+
+      const sharedPlan = parsePlanFromSearch(window.location.search, places);
+      if (sharedPlan) {
+        setPlan(sharedPlan);
+        setContentTab('plan');
+        setActiveTab('plan');
+        setIsRouteMapOpen(params.get('map') === '1');
+      } else {
+        setIsRouteMapOpen(false);
       }
     };
 
-    syncPlaceFromUrl();
-    window.addEventListener('popstate', syncPlaceFromUrl);
-    return () => window.removeEventListener('popstate', syncPlaceFromUrl);
+    syncStateFromUrl();
+    window.addEventListener('popstate', syncStateFromUrl);
+    return () => window.removeEventListener('popstate', syncStateFromUrl);
   }, [places]);
 
   const handleResetFilters = () => {
@@ -190,11 +308,22 @@ export default function App() {
     }
   };
 
-  // Sincronización del itinerario con localStorage
+  // Sincronización del itinerario con localStorage y URL compartible si ?plan= está activo
   useEffect(() => {
     try {
       const ids = plan.map((place) => place.id);
       window.localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(ids));
+
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('plan')) {
+        if (ids.length > 0) {
+          url.searchParams.set('plan', ids.join(','));
+        } else {
+          url.searchParams.delete('plan');
+          url.searchParams.delete('map');
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
     } catch {
       // Ignorar errores de almacenamiento
     }
@@ -277,7 +406,32 @@ export default function App() {
 
   const clearPlan = useCallback(() => {
     setPlan([]);
+    setIsRouteMapOpen(false);
     setPlanBarLastUpdatedAt(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('plan') || url.searchParams.has('map')) {
+      url.searchParams.delete('plan');
+      url.searchParams.delete('map');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, []);
+
+  const handleOpenRouteMap = useCallback(() => {
+    if (plan.length === 0) return;
+    setIsRouteMapOpen(true);
+    const url = new URL(window.location.href);
+    url.searchParams.set('plan', plan.map((p) => p.id).join(','));
+    url.searchParams.set('map', '1');
+    window.history.pushState({ routeMap: true }, '', url.toString());
+  }, [plan]);
+
+  const handleCloseRouteMap = useCallback(() => {
+    setIsRouteMapOpen(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('map')) {
+      url.searchParams.delete('map');
+      window.history.replaceState({}, '', url.toString());
+    }
   }, []);
 
   const handleOpenPlanFromDetail = useCallback(() => {
@@ -287,16 +441,18 @@ export default function App() {
       url.searchParams.delete('place');
       window.history.pushState({}, '', url.toString());
     }
+    setContentTab('plan');
     setActiveTab('plan');
   }, []);
 
   const handleSelectPlaceFromBot = useCallback((place: Place) => {
     setIsQuillaBotOpen(false);
+    setActiveTab(contentTab);
     setSelectedPlace(place);
     const url = new URL(window.location.href);
     url.searchParams.set('place', place.id);
     window.history.pushState({ placeId: place.id }, '', url.toString());
-  }, []);
+  }, [contentTab]);
 
   const handleSelectTagFromDetail = useCallback((tag: string) => {
     setSelectedPlace(null);
@@ -308,6 +464,7 @@ export default function App() {
     setSelectedCategory('Todos');
     setSelectedMood('Todos los planes');
     setSearchTerm(`#${tag}`);
+    setContentTab('home');
     setActiveTab('home');
   }, []);
 
@@ -317,11 +474,12 @@ export default function App() {
   }, []);
 
   const handleTabChange = useCallback((tabId: AppTabId) => {
+    setActiveTab(tabId);
     if (tabId === 'quillabot') {
       setIsQuillaBotOpen(true);
       return;
     }
-    setActiveTab(tabId);
+    setContentTab(tabId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -360,7 +518,7 @@ export default function App() {
       </AnimatePresence>
 
       {/* Contenido según la pestaña activa: Home vs Tu Plan */}
-      {activeTab === 'home' ? (
+      {contentTab === 'home' ? (
         <main
           className={`flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:gap-6 transition-[padding] duration-200 ${
             plan.length > 0 ? 'pb-28' : 'pb-10'
@@ -378,36 +536,32 @@ export default function App() {
 
           {/* Barra de controles: Búsqueda, Categorías y Filtro por Mood */}
           <div className="flex flex-col gap-2.5 bg-white/50 backdrop-blur-md p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl border border-black/[0.04] shadow-2xs">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-              {/* Barra de búsqueda interactiva */}
-              <div className="w-full md:max-w-md">
-                <SearchBar
-                  searchTerm={searchTerm}
-                  onSearchChange={setSearchTerm}
-                  onClear={() => setSearchTerm('')}
-                />
-              </div>
-
-              {/* Filtros de Categoría adaptados a desktop/tablet */}
-              <div className="w-full md:w-auto overflow-hidden">
-                <CategoryFilter
-                  categories={CATEGORIES}
-                  selectedCategory={selectedCategory}
-                  onSelectCategory={setSelectedCategory}
-                  categoryCounts={categoryCounts}
-                />
-              </div>
+            {/* Fila 1: Barra de búsqueda */}
+            <div className="w-full">
+              <SearchBar
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+                onClear={() => setSearchTerm('')}
+              />
             </div>
 
-            {/* Fila inferior: Filtro por Mood (Ocasión y Ambiente) */}
-            <div className="border-t border-black/[0.05] pt-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-              <div className="w-full overflow-hidden">
-                <MoodFilter
-                  moods={MOODS}
-                  selectedMood={selectedMood}
-                  onSelectMood={setSelectedMood}
-                />
-              </div>
+            {/* Fila 2: Filtros de Categoría (Gastronomía, Ecoturismo, Cultura y Ocio) */}
+            <div className="border-t border-black/[0.05] pt-2.5 w-full">
+              <CategoryFilter
+                categories={CATEGORIES}
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}
+                categoryCounts={categoryCounts}
+              />
+            </div>
+
+            {/* Fila 3: Filtro por Mood (Ocasión y Ambiente) */}
+            <div className="border-t border-black/[0.05] pt-2.5 w-full">
+              <MoodFilter
+                moods={MOODS}
+                selectedMood={selectedMood}
+                onSelectMood={setSelectedMood}
+              />
             </div>
 
             {/* Activador Fase 3: QuillaBot + Opción para restablecer categoría y mood */}
@@ -454,7 +608,13 @@ export default function App() {
           onMovePlace={movePlaceInPlan}
           onRemovePlace={removePlaceFromPlan}
           onClearPlan={clearPlan}
-          onNavigateHome={() => setActiveTab('home')}
+          onNavigateHome={() => {
+            setContentTab('home');
+            setActiveTab('home');
+          }}
+          isRouteMapOpen={isRouteMapOpen}
+          onOpenRouteMap={handleOpenRouteMap}
+          onCloseRouteMap={handleCloseRouteMap}
         />
       )}
 
@@ -465,6 +625,7 @@ export default function App() {
         onNavigatePlan={() => {
           setIsQuillaBotOpen(false);
           setSelectedPlace(null);
+          setContentTab('plan');
           setActiveTab('plan');
         }}
       />
@@ -492,7 +653,10 @@ export default function App() {
             isPlaceInPlan={isPlaceInPlan}
             onTogglePlan={togglePlaceInPlan}
             onSelectPlace={handleSelectPlaceFromBot}
-            onClose={() => setIsQuillaBotOpen(false)}
+            onClose={() => {
+              setIsQuillaBotOpen(false);
+              setActiveTab(contentTab);
+            }}
           />
         )}
       </AnimatePresence>
