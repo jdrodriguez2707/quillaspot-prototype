@@ -10,7 +10,7 @@ interface TabItemConfig {
 }
 
 const TAB_ITEMS: TabItemConfig[] = [
-  { id: 'home', label: 'Home' },
+  { id: 'home', label: 'Inicio' },
   { id: 'plan', label: 'Tu plan' },
   { id: 'quillabot', label: 'QuillaBot' },
 ];
